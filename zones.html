@@ -48,12 +48,21 @@
   <svg class="ch c4" data-speed="0.11" viewBox="0 0 80 80"><use href="#nova"/></svg>
 </div>
 </div>
-<section id="main-content"><div class="wrap grid g2">
-  <div class="card tilt rise"><div class="photo ph-arena"></div><div class="body"><span class="tag">PC</span><h3>Gaming rigs</h3><p>High-end CyberPowerPC gaming systems, supplied through the partnership with Orangutan.</p></div></div>
-  <div class="card tilt rise"><div class="photo ph-ps5"></div><div class="body"><span class="tag">Console</span><h3>PlayStation zone</h3><p>Nine PlayStation consoles.</p></div></div>
-  <div class="card tilt rise"><div class="photo ph-sim"></div><div class="body"><span class="tag">Racing</span><h3>Sim racing</h3><p>A state-of-the-art sim racing setup.</p></div></div>
-  <div class="card tilt rise"><div class="photo ph-watch"></div><div class="body"><span class="tag">Live</span><h3>Watch party zone</h3><p>A live screening zone for watching major esports tournaments.</p></div></div>
-  <div class="card tilt rise"><div class="photo ph-cafe"></div><div class="body"><span class="tag">Cafe</span><h3>Chug &amp; Chow</h3><p>The in-house cafe, described as a community hub where gamers relax, socialise and recharge.</p></div></div>
+<section id="main-content"><div class="wrap">
+  <div class="loadout-panel rise">
+    <p class="num">INTERACTIVE / PICK YOUR SETUP</p><h2>What are you <em>here to play?</em></h2>
+    <div class="loadout-options" role="group" aria-label="Choose an ApeCity zone">
+      <button type="button" data-zone-choice="pc" aria-pressed="true">PC Arena</button><button type="button" data-zone-choice="console" aria-pressed="false">PlayStation</button><button type="button" data-zone-choice="racing" aria-pressed="false">Sim Racing</button><button type="button" data-zone-choice="watch" aria-pressed="false">Watch Party</button><button type="button" data-zone-choice="cafe" aria-pressed="false">Chug &amp; Chow</button>
+    </div>
+    <div class="loadout-result" data-zone-result aria-live="polite"><b>PC ARENA / 31 SYSTEMS</b><p>Pick a station for a solo session, bring friends for a team match, or check with the venue about current games and rates.</p></div>
+  </div>
+  <div class="grid g2">
+  <div class="card tilt rise" data-zone-card="pc"><div class="photo ph-arena"></div><div class="body"><span class="tag">PC</span><h3>Gaming rigs</h3><p>High-end CyberPowerPC gaming systems, supplied through the partnership with Orangutan.</p></div></div>
+  <div class="card tilt rise" data-zone-card="console"><div class="photo ph-ps5"></div><div class="body"><span class="tag">Console</span><h3>PlayStation zone</h3><p>Nine PlayStation consoles, with The Nest and The Pod private console spaces.</p></div></div>
+  <div class="card tilt rise" data-zone-card="racing"><div class="photo ph-sim"></div><div class="body"><span class="tag">Racing</span><h3>Sim racing</h3><p>A dedicated simulator for a different kind of head-to-head session.</p></div></div>
+  <div class="card tilt rise" data-zone-card="watch"><div class="photo ph-watch"></div><div class="body"><span class="tag">Live</span><h3>Watch party zone</h3><p>A live screening zone for watching major esports tournaments together.</p></div></div>
+  <div class="card tilt rise" data-zone-card="cafe"><div class="photo ph-cafe"></div><div class="body"><span class="tag">Cafe</span><h3>Chug &amp; Chow</h3><p>Food and drinks within the venue, giving a group a place to reset between games.</p></div></div>
+</div>
 </div>
 <div class="wrap" style="margin-top:2.4rem"><p class="note">Zone names listed on District: Beginner zone, Arena, Bootcamp, private zones and The Nest. Check ApeCity's official pages for the current layout.</p></div></section>
 
@@ -62,10 +71,10 @@
     <p class="big-word" aria-hidden="true">APECITY</p>
     <div class="cols">
       <div><h4>ApeCity</h4><p>An esports and gaming arena in Navi Mumbai, started by Orangutan Esports.</p></div>
-      <div><h4>Pages</h4><a href="about.html">About</a><a href="zones.html">Zones</a><a href="games.html">Games</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
+      <div><h4>Pages</h4><a href="about.html">About</a><a href="zones.html">Zones</a><a href="games.html">Games</a><a href="cafe.html">Cafe</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
       <div><h4>Find them</h4><a href="https://www.instagram.com/apecity.gg/" target="_blank" rel="noopener">Instagram @apecity.gg</a><a href="https://apecity.gg" target="_blank" rel="noopener">apecity.gg</a><a href="https://orangutan.gg/" target="_blank" rel="noopener">Orangutan website</a><a href="https://www.esportsverse.in/teams/orangutan" target="_blank" rel="noopener">Orangutan profile</a><a href="https://www.google.com/maps/search/?api=1&query=ApeCity+Navi+Mumbai" target="_blank" rel="noopener">Open in Maps</a></div>
     </div>
-    <p class="disclaimer">A student project for the Website Development final at IIM Bangalore, made with permission from ApeCity. It is not the official ApeCity website, so check the official pages above for current details. The cartoon characters are original drawings, not characters from any game.</p>
+    <p class="disclaimer">Student Web Development project. Informational concept site, not the official ApeCity website. Check ApeCity's official channels for current venue information.</p>
   </div>
 </footer>
 <script src="script.js"></script>
