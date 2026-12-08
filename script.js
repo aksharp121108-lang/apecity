@@ -3,19 +3,33 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Keep the first boot cinematic, then let returning visitors straight into the site.
-  const intro = $('.intro');
-  if (intro) {
-    const skip = $('.intro-skip', intro), counter = $('.boot-count', intro);
-    const firstVisit = !sessionStorage.getItem('apecity-booted');
-    let start = performance.now(), raf;
-    const finish = () => { cancelAnimationFrame(raf); intro.classList.add('intro-out'); sessionStorage.setItem('apecity-booted', '1'); setTimeout(() => intro.remove(), 850); };
-    if (!firstVisit || reduceMotion) finish();
-    else {
-      const tick = now => { const progress = Math.min(100, Math.round((now - start) / 30)); if (counter) counter.textContent = `${String(progress).padStart(2, '0')}%`; if (progress < 100) raf = requestAnimationFrame(tick); else finish(); };
-      raf = requestAnimationFrame(tick); skip?.addEventListener('click', finish, { once: true });
-    }
-  }
+  // Each featured page gets one short, skippable intro per browser session.
+  const introCopy = {
+    home: ['GTA VI // LEONIDA NIGHTS','APECITY · NAVI MUMBAI','DUO_SIGNAL / LIVE'],
+    games: ['FORMULA 1 // LIGHTS OUT','APECITY ESPORTS · SIM RACING','PIT WALL / TELEMETRY'],
+    zones: ['CITY SWING // ZONE SELECT','APECITY · NAVI MUMBAI','WEBLINE / TRAJECTORY'],
+    about: ['THUNDER // THE ARENA','APECITY · NAVI MUMBAI','STORM SYSTEM / ONLINE'],
+    esports: ['ESPORTS // HALL OF LEGENDS','INDIA · COMMUNITY · COMPETITION','ROSTER SIGNAL / LOCKED']
+  };
+  const introTimes = {home:3200,games:3500,zones:3200,about:3200,esports:3600};
+  const runPageIntro = page => {
+    const copy=introCopy[page]; if(!copy)return;
+    const key=`apecity-intro-${page}`; document.querySelector('.intro')?.remove();
+    if(sessionStorage.getItem(key)||reduceMotion)return;
+    sessionStorage.setItem(key,'1');
+    const overlay=document.createElement('div'); overlay.className=`intro page-intro page-intro-${page}`; overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-label',`${page} page intro`);
+    const names=page==='esports'?'<div class="intro-roster"><b>JONATHAN</b><b>SCOUT</b><b>MORTAL</b><b>AKOP</b></div>':'';
+    const lights=page==='games'?'<div class="start-gantry" aria-label="Formula racing start lights"><i></i><i></i><i></i><i></i><i></i></div><strong class="lights-call">LIGHTS OUT<br>AND AWAY WE GO</strong><div class="intro-telemetry"><span>SPEED <b>312</b></span><span>RPM <b>14,200</b></span><span>GEAR <b>8</b></span><span>ERS <b>50%</b></span></div>':'';
+    const electric=page==='about'?'<div class="storm-bolt storm-bolt-a"></div><div class="storm-bolt storm-bolt-b"></div><div class="shock-ring"></div>':'';
+    const web=page==='zones'?'<svg class="intro-web" viewBox="0 0 800 600" aria-hidden="true"><path d="M0 0 Q400 500 800 0 M0 140 Q400 590 800 140 M400 0 Q280 300 0 600 M400 0 Q520 300 800 600"/></svg><div class="intro-swing-silhouette">SPIDER<br><i>ZONE</i></div><div class="skyline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>':'';
+    const duo=page==='home'?'<div class="intro-duo"><i>JASON</i><b>&</b><i>LUCIA</i></div>':'';
+    overlay.innerHTML=`<div class="intro-atmosphere"></div>${electric}${web}<div class="intro-frame"><span>${copy[2]}</span><span>01 — 05</span></div><div class="intro-core"><p class="intro-kicker">${copy[1]}</p><h2>${copy[0]}</h2>${duo}${names}${lights}<div class="intro-progress"><i></i></div><small class="intro-status">APECITY OS · ${copy[2]}</small></div><button class="intro-skip" type="button">Skip intro <span>↗</span></button>`;
+    document.body.append(overlay); const duration=introTimes[page]||3200, started=performance.now(); let raf=0, closed=false;
+    const finish=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);overlay.classList.add('intro-out');setTimeout(()=>overlay.remove(),720);};
+    const tick=now=>{if(closed)return;overlay.style.setProperty('--boot-progress',`${Math.min(100,(now-started)/duration*100)}%`);if(now-started>=duration)finish();else raf=requestAnimationFrame(tick);};
+    overlay.querySelector('.intro-skip')?.addEventListener('click',finish,{once:true});raf=requestAnimationFrame(tick);
+  };
+  runPageIntro(document.body.dataset.page||'home');
 
   // The ApeCity logo is also the menu button, including on touch screens.
   const header = $('.site-head'), nav = $('.nav');
@@ -23,6 +37,14 @@
   $$('.logo-menu-toggle,.menu-btn').forEach(b => b.addEventListener('click', () => setMenu(!header?.classList.contains('menu-open'))));
   $$('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('click', e => { if (header?.classList.contains('menu-open') && !e.target.closest('.site-head')) setMenu(false); });
+
+  // Light mode is optional and remembered; the site always starts in dark mode.
+  const headInner=$('.head-inner'), themeButton=document.createElement('button');
+  themeButton.type='button';themeButton.className='theme-toggle';themeButton.setAttribute('aria-label','Switch to light mode');
+  headInner?.append(themeButton);
+  const applyTheme=theme=>{const light=theme==='light';document.body.classList.toggle('theme-light',light);themeButton.textContent=light?'☾ Dark':'☼ Light';themeButton.setAttribute('aria-pressed',String(light));themeButton.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');};
+  applyTheme(localStorage.getItem('apecity-theme')||'dark');
+  themeButton.addEventListener('click',()=>{const next=document.body.classList.contains('theme-light')?'dark':'light';localStorage.setItem('apecity-theme',next);applyTheme(next);});
 
   // Autoplay game/venue reels only while in view. They are always muted; music is separate.
   const reelObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => {
@@ -38,6 +60,15 @@
       const poster = document.createElement('img'); poster.src = reel.dataset.poster || reel.dataset.fallback || ''; poster.alt = reel.dataset.label || 'Video preview'; poster.loading = 'lazy'; if (poster.src && !reel.querySelector('img')) reel.prepend(poster);
     }
   }), { rootMargin: '150px 0px', threshold: .15 }) : null;
+  // Turn every embedded YouTube clip (except the full-screen hero) into a muted
+  // scroll reel so F1 and the other trailers start automatically when visible.
+  const videoPosters={'valIy6nTP80':'images/pc-arena.jpg','icy-lhqJhMQ':'images/gta-vi.jpg','VQRLujxTm3c':'images/gta-vi.jpg','bzyMLoSwYvk':'images/wukong.jpg','smwFJlL9wCU':'images/f1-25.jpg','F5qEtdVtsvo':'images/valorant-cinematic.jpg','0GE8YCIQF2M':'images/fc27.jpg'};
+  $$('iframe[src*="youtube-nocookie.com/embed/"]').filter(frame=>!frame.closest('.hero-media')).forEach(frame=>{
+    const source=new URL(frame.src),match=source.pathname.match(/\/embed\/([^/]+)/),id=match?.[1];if(!id)return;
+    const reel=document.createElement('div');reel.className='autoplay-reel video-reel';reel.dataset.youtube=id;reel.dataset.label=frame.title||'Muted game trailer';reel.dataset.poster=videoPosters[id]||'images/arena-orange.jpg';
+    const poster=document.createElement('img');poster.src=reel.dataset.poster;poster.alt=`${frame.title||'Game trailer'} preview`;poster.loading='lazy';reel.append(poster);
+    const mark=document.createElement('span');mark.className='play-mark';mark.textContent='▶';reel.append(mark);frame.replaceWith(reel);
+  });
   $$('[data-youtube]').forEach(reel => { const poster = $('img', reel); if (poster) reel.dataset.poster = poster.getAttribute('src'); reelObserver?.observe(reel); });
   $$('[data-video-toggle]').forEach(button => button.addEventListener('click', () => {
     const frame = $('.hero-media iframe'); if (!frame) return;
@@ -94,7 +125,7 @@
   // A small Spotify control never opens a video. Track selection collapses the list;
   // the slim control stays visible for change/stop while playback persists across pages.
   const tracks = [
-    { uri:'spotify:track:2NliF6CtlWolNA0Jzkw4ba', label:'Travis Scott — RHYNO' },
+    { uri:'spotify:track:3B4cjvGlPvyBLNG3AzEgkZ', label:'Don Toliver — E85' },
     { uri:'spotify:track:4HCOHRCSQelz2GPX8iTamO', label:'Justice & Tame Impala — Flower in a Hurricane' },
     { uri:'spotify:track:2dpRGNlaK0mmPhCDBdN3s4', label:'Don Toliver & Doja Cat — Lose My Mind' },
     { uri:'spotify:track:57GsLpRtEtrzcPGPop20rS', label:'Drake — What Did I Miss?' }
@@ -123,7 +154,7 @@
 
   // Quick launcher: Ctrl/Cmd+K searches the pages and sections already on this site.
   const overlay=$('.command-overlay'), input=$('.command-box input'), results=$('.command-results');
-  const destinations=[['Home','index.html'],['Arena zones','zones.html'],['Games and trailers','games.html'],['Chug & Chow café','cafe.html'],['Gallery','gallery.html'],['Visit ApeCity','contact.html'],['GTA VI showcase','#universes'],['Price guide','#price-guide'],['Arena selector','#arena'],['Watch parties','gallery.html#watch-parties']];
+  const destinations=[['Home','index.html'],['Arena zones','zones.html'],['Games and trailers','games.html'],['Esports & player stories','esports.html'],['Chug & Chow café','cafe.html'],['Gallery','gallery.html'],['Visit ApeCity','contact.html'],['GTA VI showcase','#universes'],['Price guide','#price-guide'],['Arena selector','#arena'],['Watch parties','gallery.html#watch-parties']];
   const renderResults = query => { if (!results) return; results.replaceChildren(); destinations.filter(([name])=>name.toLowerCase().includes(query.toLowerCase())).forEach(([name,url],i)=>{ const b=document.createElement('button'); b.type='button'; b.innerHTML=`<span>0${i+1}</span>${name}<i>↗</i>`; b.addEventListener('click',()=>{ if(url.startsWith('#')) document.querySelector(url)?.scrollIntoView({behavior:reduceMotion?'instant':'smooth'}); else location.href=url; closeLauncher(); }); results.append(b); }); };
   const closeLauncher=()=>{ overlay?.classList.remove('open'); overlay?.setAttribute('aria-hidden','true'); };
   const openLauncher=()=>{ overlay?.classList.add('open'); overlay?.setAttribute('aria-hidden','false'); renderResults(''); input?.focus(); };
@@ -146,10 +177,12 @@
       if(!nextMain||!currentMain)throw new Error('Missing page content');
       currentMain.replaceWith(nextMain); if(nextFooter&&currentFooter)currentFooter.replaceWith(nextFooter);
       document.title=parsed.title||document.title; document.body.dataset.page=parsed.body.dataset.page||'page';
+      runPageIntro(document.body.dataset.page);
       const path=new URL(url,location.href).pathname.split('/').pop(); $$('.nav a').forEach(a=>{const selected=new URL(a.href,location.href).pathname.split('/').pop()===path; if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
       history.pushState({},'',url); scrollTo({top:0,behavior:reduceMotion?'instant':'smooth'}); setMenu(false);
       if($('.universe-shell')){renderWorld('gta');startWorldCycle();}
-      $$('[data-youtube]').forEach(reel=>{const poster=$('img',reel);if(poster)reel.dataset.poster=poster.getAttribute('src');reelObserver?.observe(reel);});
+      $$('iframe[src*="youtube-nocookie.com/embed/"]',nextMain).filter(frame=>!frame.closest('.hero-media')).forEach(frame=>{const u=new URL(frame.src),id=u.pathname.match(/\/embed\/([^/]+)/)?.[1];if(!id)return;const reel=document.createElement('div');reel.className='autoplay-reel video-reel';reel.dataset.youtube=id;reel.dataset.label=frame.title||'Muted game trailer';reel.dataset.poster=videoPosters[id]||'images/arena-orange.jpg';const img=document.createElement('img');img.src=reel.dataset.poster;img.alt=`${reel.dataset.label} preview`;img.loading='lazy';reel.append(img);frame.replaceWith(reel);});
+      $$('[data-youtube]',nextMain).forEach(reel=>{const poster=$('img',reel);if(poster)reel.dataset.poster=poster.getAttribute('src');reelObserver?.observe(reel);});
       observeReveals();
       $$('.btn').forEach(button=>button.addEventListener('pointermove',e=>{if(reduceMotion||matchMedia('(pointer: coarse)').matches)return;const r=button.getBoundingClientRect();button.style.setProperty('--pull-x',`${(e.clientX-r.left-r.width/2)*.045}px`);button.style.setProperty('--pull-y',`${(e.clientY-r.top-r.height/2)*.045}px`);}));
     }catch(error){location.href=url;return;}
