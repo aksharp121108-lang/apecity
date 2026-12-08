@@ -178,3 +178,42 @@ body.theme-light .music-control,body.theme-light .music-mini,body.theme-light .m
 .music-dock .music-status{position:sticky;top:80px;z-index:4;margin:0;background:#101114;padding:5px 0}
 .music-tracklist{margin-top:8px}
 @media(max-width:600px){.page-intro-home .intro-core{padding:11svh 4vw 7svh}.page-intro-home .intro-core h2{font-size:clamp(36px,10vw,60px)}.page-intro-home .intro-duo{margin:14px auto 4px}.music-dock{max-height:76svh;width:calc(100vw - 20px);left:10px;right:10px;bottom:64px}.music-dock #spotify-player iframe{height:80px!important}}
+
+/* Local stills drive the page intros; only the homepage hero keeps its ambient arena video. */
+.page-intro .intro-footage .intro-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.92;filter:brightness(.88) saturate(1.02)}
+.page-intro-home .intro-footage{position:absolute;inset:0}
+.page-intro-home .intro-core{position:absolute;inset:0;width:100vw;height:100svh;max-width:none;padding:10svh 5vw 7svh;display:flex;flex-direction:column;justify-content:center;align-items:center;transform:none;z-index:3}
+.page-intro-home .intro-core h2{font-size:clamp(38px,8vw,104px);line-height:.88;max-width:96vw;text-shadow:0 5px 40px #030406}
+.page-intro-esports .intro-roster{grid-template-columns:repeat(5,minmax(0,1fr));width:min(1040px,94vw);gap:clamp(5px,1vw,12px)}
+.page-intro-esports .intro-roster>div{position:relative;display:flex;min-width:0;height:clamp(135px,25vh,235px);flex-direction:column;justify-content:flex-end;overflow:hidden;border:1px solid #ffffff45;background:#111318;opacity:0;transform:translateY(24px);animation:rosterSlam .85s cubic-bezier(.16,1,.3,1) forwards}
+.page-intro-esports .intro-roster>div:nth-child(1){animation-delay:.3s}.page-intro-esports .intro-roster>div:nth-child(2){animation-delay:.5s}.page-intro-esports .intro-roster>div:nth-child(3){animation-delay:.7s}.page-intro-esports .intro-roster>div:nth-child(4){animation-delay:.9s}.page-intro-esports .intro-roster>div:nth-child(5){animation-delay:1.1s}
+.page-intro-esports .intro-roster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.page-intro-esports .intro-roster>div:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(180deg,transparent,#08090bf2)}
+.page-intro-esports .intro-roster b,.page-intro-esports .intro-roster small{position:relative;z-index:1;margin:0;padding:0 7px;text-shadow:0 2px 8px #000}
+.page-intro-esports .intro-roster b{font:800 clamp(13px,1.8vw,22px)/1 'Barlow Condensed',sans-serif;color:#fff}
+.page-intro-esports .intro-roster small{padding:5px 7px 10px;font:600 clamp(7px,.75vw,9px) 'DM Sans',sans-serif;color:#f0a36c}
+.hero-home .hero-media iframe{opacity:1!important;filter:brightness(.98) saturate(1.12)!important}
+.hero-home .hero-media img{opacity:.12!important}
+.hero-home .hero-shade{background:linear-gradient(90deg,#08090be0 0%,#090a0bb3 30%,#090a0b28 66%,#090a0b12),linear-gradient(0deg,#08090b66,transparent 46%)}
+.music-dock.playing{left:14px;right:auto;bottom:64px;width:min(380px,calc(100vw - 28px));height:100px;max-height:100px;padding:7px;overflow:hidden}
+.music-dock.playing .kicker,.music-dock.playing h2,.music-dock.playing .music-status,.music-dock.playing .music-tracklist{display:none}
+.music-dock.playing #spotify-player{position:relative!important;top:auto!important;left:auto!important;bottom:auto!important;width:100%!important;height:80px!important;margin:0!important;padding:0!important;opacity:1!important;pointer-events:auto!important}
+.music-dock.playing #spotify-player iframe{width:100%!important;height:80px!important;min-height:80px!important}
+.music-dock.playing .music-close{z-index:8;top:1px;right:2px;background:#121316d9}
+@media(max-width:600px){.page-intro-home .intro-core{padding:9svh 4vw 6svh}.page-intro-esports .intro-roster{grid-template-columns:repeat(3,minmax(0,1fr));width:min(620px,94vw)}.page-intro-esports .intro-roster>div{height:clamp(110px,18vh,158px)}.music-dock.playing{left:10px;right:10px;bottom:62px;width:calc(100vw - 20px)}}
+@media(prefers-reduced-motion:reduce){.page-intro-esports .intro-roster>div{animation:none!important;opacity:1;transform:none}}
+
+.hero-home:after{background:linear-gradient(0deg,#08090b50,transparent 28%,transparent 82%,#08090b16)}
+
+
+/* Deadline fixes: keep the Spotify picker and its controls in the viewport. */
+.music-dock{position:fixed!important;z-index:10005!important;bottom:72px!important;max-height:min(78svh,680px)!important;overflow-y:auto!important}
+.music-dock.open{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.music-dock.open #spotify-player{position:sticky!important;top:0!important;left:auto!important;bottom:auto!important;width:100%!important;height:80px!important;min-height:80px!important;opacity:1!important;overflow:visible!important;pointer-events:auto!important;z-index:6!important}
+.music-dock.open #spotify-player iframe{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:80px!important;min-height:80px!important;opacity:1!important;pointer-events:auto!important}
+.music-dock.playing{z-index:10005!important;bottom:64px!important}
+.music-dock.playing #spotify-player{position:relative!important;top:auto!important;left:auto!important;bottom:auto!important;width:100%!important;height:80px!important;min-height:80px!important;opacity:1!important;pointer-events:auto!important;z-index:6!important}
+.music-dock.playing #spotify-player iframe{display:block!important;width:100%!important;height:80px!important;min-height:80px!important;opacity:1!important;pointer-events:auto!important}
+.hero-home .hero-media iframe{opacity:1!important;filter:brightness(1.08) saturate(1.12)!important}
+.hero-home .hero-shade{background:linear-gradient(90deg,#08090bd0 0%,#090a0b8a 31%,#090a0b20 66%,#090a0b08),linear-gradient(0deg,#08090b42,transparent 42%)!important}
+@media(max-width:600px){.music-dock{left:10px!important;right:10px!important;bottom:66px!important;width:calc(100vw - 20px)!important}.music-dock.playing{left:10px!important;right:10px!important;width:calc(100vw - 20px)!important}}
