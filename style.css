@@ -232,3 +232,20 @@ body.theme-light .music-control,body.theme-light .music-mini,body.theme-light .m
 @media(max-width:700px){.page-intro-home .intro-home-footage .intro-poster{object-fit:contain;object-position:center;background:transparent}.page-intro-home .intro-core{padding:12svh 4vw 8svh}.page-intro-home .intro-core h2{font-size:clamp(34px,9vw,62px);line-height:.94}.page-intro-home .intro-duo{min-height:40px;margin:10px auto}.page-intro-esports .intro-roster{grid-template-columns:repeat(3,minmax(0,1fr));width:94vw;gap:6px}.page-intro-esports .intro-roster>div{height:clamp(100px,17vh,150px)}.page-intro-games .intro-core{width:94vw}.intro-audio-toggle{font-size:9px}}
 @media(max-width:420px){.music-mini{left:8px;bottom:8px;width:calc(100vw - 16px);max-width:calc(100vw - 16px);gap:7px}.music-mini .now-playing{max-width:125px}.page-intro-home .intro-frame{top:4vh;left:4vw;right:4vw;font-size:7px}.page-intro-esports .intro-roster>div{height:clamp(92px,15vh,126px)}}
 @media(prefers-reduced-motion:reduce){.page-intro-games .intro-f1-video{display:none}.page-intro-games .intro-f1-footage{background-image:url('images/f1-25.jpg')}.intro-home-footage .intro-backdrop{filter:brightness(.5);transform:none}}
+/* Keep every hero layer transparent enough to reveal its actual media. */
+.page-intro-home .intro-home-footage{background:#090a0c url('images/gta-vi-intro.jpg') center/cover no-repeat!important}
+.page-intro-home .intro-atmosphere{background:radial-gradient(ellipse at 22% 80%,#b7495b30,transparent 36%),radial-gradient(ellipse at 81% 28%,#19a9b530,transparent 38%),linear-gradient(125deg,#09080b28,#1e111820 55%,#07101328)!important}
+.page-intro-home .intro-home-footage .intro-backdrop{z-index:0}
+.page-intro-home .intro-home-footage .intro-poster{z-index:1}
+.page-intro-home .intro-atmosphere{z-index:2}
+.page-intro-games .intro-f1-video,.page-intro-esports .intro-esports-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.page-intro-games .intro-f1-video{filter:brightness(.7) saturate(1.12)}
+.page-intro-esports .intro-esports-video{filter:brightness(.52) saturate(.9)}
+.page-intro-esports .intro-atmosphere{background:radial-gradient(ellipse at 50% 80%,#d9924230,transparent 46%),linear-gradient(135deg,#080a0c35,#15141728 55%,#08090b35)!important}
+.music-mini{display:none!important}
+.music-control.is-playing{width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;border-color:#e28a42;background:#111216ed}
+.music-control.is-playing:after{content:'♫';font:700 19px/1 'DM Sans',sans-serif;color:#f3b16e;text-shadow:0 0 14px #e28a42}
+.music-control.is-playing:hover:after{animation:musicPulse .7s ease-in-out infinite alternate}
+@keyframes musicPulse{to{transform:scale(1.16);text-shadow:0 0 22px #e28a42}}
+@media(max-width:700px){.page-intro-home .intro-home-footage .intro-poster{object-fit:contain;object-position:center}.page-intro-home .intro-home-footage .intro-backdrop{object-fit:cover}.page-intro-esports .intro-roster{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.music-control.is-playing:hover:after{animation:none}.page-intro-esports .intro-esports-video{display:none}.page-intro-esports .intro-esports-footage{background:#08090b url('images/watch-crowd-4.webp') center/cover no-repeat}}

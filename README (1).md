@@ -1,1 +1,1 @@
-F1 intro footage: Montreal Grand Prix by Dylan Spangler, Pexels free video. Source: https://www.pexels.com/video/montreal-grand-prix-17324151/`n
+Included local clips:`n- F1 race footage: https://www.pexels.com/video/montreal-grand-prix-17324151/ (Dylan Spangler).`n- Esports LAN footage: https://www.pexels.com/video/young-men-in-video-gaming-tournament-7915034/ (RDNE Stock project).`n
