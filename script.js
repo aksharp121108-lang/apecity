@@ -16,8 +16,9 @@
   const introTimes = {home:3200,games:3500,zones:3200,about:3200,esports:3600};
   const runPageIntro = page => {
     const copy=introCopy[page]; if(!copy)return;
-    const key=`apecity-intro-${page}`; document.querySelector('.intro')?.remove();
-    if(readStore(sessionStorage,key)||reduceMotion)return;
+    // Version the session key so the refreshed intro is shown after this release.
+    const key=`apecity-intro-v2-${page}`; document.querySelector('.intro')?.remove();
+    if(readStore(sessionStorage,key))return;
     writeStore(sessionStorage,key,'1');
     const overlay=document.createElement('div'); overlay.className=`intro page-intro page-intro-${page}`; overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-label',`${page} page intro`);
     const names=page==='esports'?'<div class="intro-roster"><b>JONATHAN</b><b>SCOUT</b><b>MORTAL</b><b>AKOP</b></div>':'';
@@ -28,7 +29,7 @@
     const clipId=copy[3],startAt=copy[4],clipTitle=copy[5];
     const footage=`<div class="intro-footage"><img class="intro-poster" src="https://i.ytimg.com/vi/${clipId}/maxresdefault.jpg" alt="" aria-hidden="true"><iframe title="${clipTitle}" src="https://www.youtube-nocookie.com/embed/${clipId}?autoplay=1&amp;mute=1&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;start=${startAt}&amp;loop=1&amp;playlist=${clipId}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
     overlay.innerHTML=`${footage}<div class="intro-atmosphere"></div>${electric}${web}<div class="intro-frame"><span>${copy[2]}</span><span>01 — 05</span></div><div class="intro-core"><p class="intro-kicker">${copy[1]}</p><h2>${copy[0]}</h2>${duo}${names}${lights}<div class="intro-progress"><i></i></div><small class="intro-status">APECITY OS · ${copy[2]}</small></div><button class="intro-skip" type="button">Skip intro <span>↗</span></button>`;
-    document.body.append(overlay); const duration=introTimes[page]||3200, started=performance.now(); let raf=0, closed=false;
+    document.body.append(overlay); const poster=overlay.querySelector('.intro-poster'); if(poster)poster.onerror=()=>{poster.onerror=null;poster.src=`https://i.ytimg.com/vi/${clipId}/hqdefault.jpg`;}; const duration=introTimes[page]||3200, started=performance.now(); let raf=0, closed=false;
     const finish=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);overlay.classList.add('intro-out');setTimeout(()=>overlay.remove(),720);};
     const tick=now=>{if(closed)return;overlay.style.setProperty('--boot-progress',`${Math.min(100,(now-started)/duration*100)}%`);if(now-started>=duration)finish();else raf=requestAnimationFrame(tick);};
     overlay.querySelector('.intro-skip')?.addEventListener('click',finish,{once:true});raf=requestAnimationFrame(tick);
