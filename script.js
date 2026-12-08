@@ -100,14 +100,17 @@
     { uri:'spotify:track:57GsLpRtEtrzcPGPop20rS', label:'Drake — What Did I Miss?' }
   ];
   const musicButton = $('.music-control'), dock = $('.music-dock'), mini = $('.music-mini'), list = $('.music-tracklist'), mount = $('#spotify-player');
-  let player, pendingTrack, playing = false;
+  if(mount) document.body.append(mount);
+  let player, pendingTrack, playing = false, spotifyApiRequested = false;
   if (list) tracks.forEach((track,index) => { const b = document.createElement('button'); b.type='button'; b.innerHTML=`<span>0${index+1}</span>${track.label}<i>PLAY ↗</i>`; b.addEventListener('click', () => selectTrack(track)); list.append(b); });
   const setMusicDrawer = open => { dock?.classList.toggle('open',open); dock?.setAttribute('aria-hidden',String(!open)); musicButton?.setAttribute('aria-expanded',String(open)); };
   const stopMusic = () => { player?.pause(); playing=false; mini?.setAttribute('hidden',''); mini?.classList.remove('playing'); setMusicDrawer(false); if ($('.music-status')) $('.music-status').textContent='Music stopped.'; };
-  const selectTrack = track => { pendingTrack=track; playing=true; setMusicDrawer(false); mini?.removeAttribute('hidden'); mini?.classList.add('playing'); if ($('.now-playing')) $('.now-playing').textContent=track.label; if ($('.music-status')) $('.music-status').textContent=`Selected: ${track.label}`; if (player) { player.loadUri(track.uri); player.resume(); } else if (!window.onSpotifyIframeApiReady) { const api=document.createElement('script'); api.src='https://open.spotify.com/embed/iframe-api/v1'; api.async=true; document.head.append(api); } };
-  musicButton?.addEventListener('click', () => { if (playing) setMusicDrawer(false); else setMusicDrawer(!dock.classList.contains('open')); });
+  const ensureSpotify = () => { if(spotifyApiRequested||player)return; spotifyApiRequested=true; const api=document.createElement('script'); api.src='https://open.spotify.com/embed/iframe-api/v1'; api.async=true; document.head.append(api); };
+  const selectTrack = track => { pendingTrack=track; playing=true; setMusicDrawer(false); mini?.removeAttribute('hidden'); mini?.classList.add('playing'); if ($('.now-playing')) $('.now-playing').textContent=track.label; if ($('.music-status')) $('.music-status').textContent=`Selected: ${track.label}`; if (player) { player.loadUri(track.uri); player.resume(); } else ensureSpotify(); };
+  musicButton?.addEventListener('click', () => { if (playing) setMusicDrawer(false); else { const opening=!dock.classList.contains('open'); setMusicDrawer(opening); if(opening)ensureSpotify(); } });
   $('.music-close')?.addEventListener('click', stopMusic); $('.music-stop')?.addEventListener('click', stopMusic); $('.music-change')?.addEventListener('click', () => setMusicDrawer(true));
-  window.onSpotifyIframeApiReady = api => api.createController(mount, { uri: (pendingTrack || tracks[0]).uri, width: '1', height: '1' }, controller => { player=controller; if (pendingTrack && playing) { player.loadUri(pendingTrack.uri); player.resume(); } });
+  window.onSpotifyIframeApiReady = api => api.createController(mount, { uri: (pendingTrack || tracks[0]).uri, width: '300', height: '80' }, controller => { player=controller; if (pendingTrack && playing) { player.loadUri(pendingTrack.uri); player.resume(); } });
+  ensureSpotify();
 
   // Reveal movement only when the user has not asked for reduced motion.
   const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('seen'); revealObserver.unobserve(entry.target); } }), { threshold:.12 }) : null;
