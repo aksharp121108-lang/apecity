@@ -1,0 +1,1 @@
+Images are bundled from public ApeCity coverage, an Orangutan community event recap, the Chug & Chow public listing, and game publisher/channel promotional materials. Source and credit links are in the project README.md. The watch-party photographs show an actual Orangutan community screening. Game images remain the property of their respective publishers.
