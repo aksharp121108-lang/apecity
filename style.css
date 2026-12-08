@@ -303,3 +303,20 @@ body.theme-light .music-control,body.theme-light .music-mini,body.theme-light .m
   .page-intro-esports .intro-esports-youtube{display:none!important}
   .page-intro-esports .intro-esports-footage{background-image:url('images/watch-crowd-4.webp')!important}
 }
+
+/* Music picker: tracks and the retry button stay at the top of the fixed panel. */
+.music-dock.open{
+  display:flex!important;flex-direction:column;gap:10px;
+  left:16px!important;right:auto!important;bottom:64px!important;
+  width:min(370px,calc(100vw - 32px))!important;
+  max-height:min(74svh,620px)!important;padding:16px!important;
+}
+.music-dock.open .music-status{position:relative!important;top:auto!important;z-index:auto!important;margin:0!important;padding:0!important}
+.music-dock.open .music-tracklist{order:1;display:grid;gap:5px;margin:0!important}
+.music-dock.open .music-play{order:2;flex:none;width:100%;min-height:42px;border:1px solid #dc824c;border-radius:3px;background:#dc824c;color:#16100c;font:800 11px 'DM Sans',sans-serif;letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+.music-dock.open .music-play:hover:not(:disabled){background:#f0a16b}
+.music-dock.open .music-play:disabled{opacity:.58;cursor:wait}
+.music-dock.open #spotify-player{order:3;position:relative!important;inset:auto!important;top:auto!important;left:auto!important;bottom:auto!important;flex:0 0 80px;width:100%!important;height:80px!important;min-height:80px!important;margin:0!important;padding:0!important;overflow:hidden!important}
+.music-dock.open #spotify-player iframe{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:80px!important;min-height:80px!important}
+.music-dock:not(.open){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+@media(max-width:600px){.music-dock.open{left:10px!important;right:10px!important;bottom:max(62px,env(safe-area-inset-bottom))!important;width:calc(100vw - 20px)!important;max-height:72svh!important;padding:13px!important}}

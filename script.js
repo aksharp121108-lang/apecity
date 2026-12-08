@@ -140,8 +140,8 @@
     showZone(button.dataset.floor === 'play' ? 0 : 4);
   });
 
-  // Keep Spotify mounted outside swappable page content. The picker stays open until
-  // Spotify confirms playback; page changes leave the player alone, while Close stops it.
+  // Keep one Spotify controller alive while page content changes. The site's own
+  // Play button handles the delayed-player case, so nobody has to hunt for Spotify.
   const tracks = [
     { uri:'spotify:track:3B4cjvGlPvyBLNG3AzEgkZ', label:'Don Toliver — E85' },
     { uri:'spotify:track:4HCOHRCSQelz2GPX8iTamO', label:'Justice & Tame Impala — Flower in a Hurricane' },
@@ -151,14 +151,40 @@
   const musicButton=$('.music-control'),dock=$('.music-dock'),mini=$('.music-mini'),list=$('.music-tracklist'),mount=$('#spotify-player');
   let player,playerReady=false,pendingTrack=null,playing=false,apiRequested=false,playbackTimer;
   const status=$('.music-status');
+  const playButton=document.createElement('button');
+  playButton.type='button';playButton.className='music-play';playButton.textContent='Choose a track';playButton.disabled=true;
+  if(dock&&mount){dock.insertBefore(list,mount);dock.insertBefore(playButton,mount);}
   const setMusicDrawer=open=>{dock?.classList.toggle('open',open);dock?.setAttribute('aria-hidden',String(!open));musicButton?.setAttribute('aria-expanded',String(open));};
-  const ensureSpotify=()=>{if(apiRequested||player||!mount)return;apiRequested=true;const api=document.createElement('script');api.src='https://open.spotify.com/embed/iframe-api/v1';api.async=true;api.onerror=()=>{apiRequested=false;if(status)status.textContent='Spotify could not load. Check your connection and try again.';};document.head.append(api);};
-  const stopMusic=()=>{clearTimeout(playbackTimer);player?.pause();playing=false;pendingTrack=null;mini?.setAttribute('hidden','');mini?.classList.remove('playing');musicButton?.classList.remove('is-playing');if(musicButton){musicButton.hidden=false;musicButton.setAttribute('aria-label','Open music controls');}setMusicDrawer(false);if(status)status.textContent='Music stopped.';};
-  const selectTrack=track=>{pendingTrack=track;playing=false;musicButton?.classList.remove('is-playing');setMusicDrawer(true);mini?.setAttribute('hidden','');mini?.classList.remove('playing');if(musicButton){musicButton.hidden=false;musicButton.setAttribute('aria-label','Open music controls');}if($('.now-playing'))$('.now-playing').textContent=track.label;if(status)status.textContent='Loading '+track.label+'…';ensureSpotify();if(playerReady){player.loadUri(track.uri,false,track.startAt||0);player.resume();}clearTimeout(playbackTimer);playbackTimer=setTimeout(()=>{if(pendingTrack===track&&!playing&&status)status.textContent='If needed, use the Spotify play control above.';},2800);};
+  const ensureSpotify=()=>{if(apiRequested||player||!mount)return;apiRequested=true;const api=document.createElement('script');api.src='https://open.spotify.com/embed/iframe-api/v1';api.async=true;api.onerror=()=>{apiRequested=false;if(status)status.textContent='Spotify did not load. Check your connection and try again.';playButton.disabled=true;playButton.textContent='Spotify unavailable';};document.head.append(api);};
+  const loadSelectedTrack=track=>{if(!playerReady||!track)return;player.loadEntity(track.uri,false,track.startAt||0);};
+  const playSelectedTrack=()=>{
+    if(!pendingTrack){if(status)status.textContent='Choose a track first.';return;}
+    if(!playerReady){if(status)status.textContent='Player is still loading. This button will be ready here.';ensureSpotify();return;}
+    try{loadSelectedTrack(pendingTrack);player.play();if(status)status.textContent='Starting '+pendingTrack.label+'…';}
+    catch{try{player.resume();}catch{}if(status)status.textContent='Tap Play in the Spotify player below if playback does not start.';}
+  };
+  const stopMusic=()=>{clearTimeout(playbackTimer);player?.pause();playing=false;pendingTrack=null;playButton.disabled=true;playButton.textContent='Choose a track';mini?.setAttribute('hidden','');mini?.classList.remove('playing');musicButton?.classList.remove('is-playing');if(musicButton){musicButton.hidden=false;musicButton.setAttribute('aria-label','Open music controls');}setMusicDrawer(false);if(status)status.textContent='Music stopped.';};
+  const selectTrack=track=>{
+    pendingTrack=track;playing=false;musicButton?.classList.remove('is-playing');setMusicDrawer(true);mini?.setAttribute('hidden','');mini?.classList.remove('playing');
+    if(musicButton){musicButton.hidden=false;musicButton.setAttribute('aria-label','Open music controls');}
+    if($('.now-playing'))$('.now-playing').textContent=track.label;
+    playButton.disabled=!playerReady;playButton.textContent=playerReady?'Play selected track':'Preparing player…';
+    if(status)status.textContent=playerReady?'Starting '+track.label+'…':'Preparing '+track.label+'…';
+    ensureSpotify();
+    if(playerReady)playSelectedTrack();
+    clearTimeout(playbackTimer);
+    playbackTimer=setTimeout(()=>{if(pendingTrack===track&&!playing){playButton.disabled=!playerReady;playButton.textContent='Tap to play here';if(status)status.textContent=playerReady?'If it did not start, tap the Play button here.':'Player is loading. Tap Play here as soon as it is ready.';}},1800);
+  };
   if(list)tracks.forEach((track,index)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>0'+(index+1)+'</span>'+track.label+'<i>PLAY ↗</i>';b.addEventListener('click',()=>selectTrack(track));list.append(b);});
+  playButton.addEventListener('click',playSelectedTrack);
   musicButton?.addEventListener('click',()=>{const opening=!dock?.classList.contains('open');setMusicDrawer(opening);if(opening){ensureSpotify();if(status&&!pendingTrack)status.textContent='Choose a track to start.';}});
   $('.music-close')?.addEventListener('click',stopMusic);$('.music-stop')?.addEventListener('click',stopMusic);$('.music-change')?.addEventListener('click',()=>{mini?.setAttribute('hidden','');setMusicDrawer(true);ensureSpotify();});
-  window.onSpotifyIframeApiReady=api=>{if(!mount)return;api.createController(mount,{uri:tracks[0].uri,width:'100%',height:'80'},controller=>{player=controller;player.addListener('ready',()=>{playerReady=true;if(pendingTrack){player.loadUri(pendingTrack.uri,false,pendingTrack.startAt||0);player.resume();}});player.addListener('playback_started',()=>{clearTimeout(playbackTimer);playing=true;setMusicDrawer(false);mini?.setAttribute('hidden','');musicButton?.classList.add('is-playing');if(musicButton){musicButton.hidden=false;musicButton.setAttribute('aria-label','Music is playing. Open controls to change track or stop.');}if($('.now-playing'))$('.now-playing').textContent=pendingTrack?.label||'Music playing';if(status)status.textContent='Playing: '+(pendingTrack?.label||'selected track');});player.addListener('playback_paused',()=>{playing=false;mini?.setAttribute('hidden','');musicButton?.classList.remove('is-playing');if(musicButton){musicButton.hidden=false;musicButton.setAttribute('aria-label','Open music controls');}});});};
+  window.onSpotifyIframeApiReady=api=>{if(!mount)return;api.createController(mount,{uri:tracks[0].uri,width:'100%',height:'80'},controller=>{
+    player=controller;
+    player.addListener('ready',()=>{playerReady=true;if(pendingTrack){loadSelectedTrack(pendingTrack);playButton.disabled=false;playButton.textContent='Tap to play here';if(status)status.textContent='Player ready. Tap Play here if your track has not started.';}else{playButton.disabled=true;playButton.textContent='Choose a track';}});
+    player.addListener('playback_started',()=>{clearTimeout(playbackTimer);playing=true;setMusicDrawer(false);mini?.setAttribute('hidden','');musicButton?.classList.add('is-playing');if(musicButton){musicButton.hidden=false;musicButton.setAttribute('aria-label','Music is playing. Open controls to change track or stop.');}if($('.now-playing'))$('.now-playing').textContent=pendingTrack?.label||'Music playing';if(status)status.textContent='Playing: '+(pendingTrack?.label||'selected track');});
+    player.addListener('playback_paused',()=>{playing=false;musicButton?.classList.remove('is-playing');if(musicButton){musicButton.hidden=false;musicButton.setAttribute('aria-label','Open music controls');}if(pendingTrack){playButton.disabled=false;playButton.textContent='Resume music';if(status)status.textContent='Paused. Tap Resume music to continue.';}});
+  });};
   ensureSpotify();
   // Reveal movement only when the user has not asked for reduced motion.
   const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('seen'); revealObserver.unobserve(entry.target); } }), { threshold:.12 }) : null;
@@ -196,7 +222,7 @@
       document.title=parsed.title||document.title; document.body.dataset.page=parsed.body.dataset.page||'page';
       runPageIntro(document.body.dataset.page);
       const path=new URL(url,location.href).pathname.split('/').pop(); $$('.nav a').forEach(a=>{const selected=new URL(a.href,location.href).pathname.split('/').pop()===path; if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-      history.pushState({},'',url); scrollTo({top:0,behavior:reduceMotion?'instant':'smooth'}); setMenu(false); if(playing) setTimeout(()=>player?.resume(),160);
+      history.pushState({},'',url); scrollTo({top:0,behavior:reduceMotion?'instant':'smooth'}); setMenu(false);
       if($('.universe-shell')){renderWorld('gta');startWorldCycle();}
       $$('iframe[src*="youtube-nocookie.com/embed/"]',nextMain).filter(frame=>!frame.closest('.hero-media')).forEach(frame=>{const u=new URL(frame.src),id=u.pathname.match(/\/embed\/([^/]+)/)?.[1];if(!id)return;const reel=document.createElement('div');reel.className='autoplay-reel video-reel';reel.dataset.youtube=id;reel.dataset.label=frame.title||'Game artwork';reel.dataset.poster=videoPosters[id]||'images/arena-orange.jpg';const img=document.createElement('img');img.src=reel.dataset.poster;img.alt=`${reel.dataset.label} preview`;img.loading='lazy';reel.append(img);frame.replaceWith(reel);});
       $$('[data-youtube]',nextMain).forEach(reel=>{const poster=$('img',reel);if(poster)reel.dataset.poster=poster.getAttribute('src');reelObserver?.observe(reel);});
