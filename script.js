@@ -2,28 +2,32 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const readStore=(store,key)=>{try{return store.getItem(key)}catch{return null}};
+  const writeStore=(store,key,value)=>{try{store.setItem(key,value)}catch{}}
 
   // Each featured page gets one short, skippable intro per browser session.
   const introCopy = {
-    home: ['GTA VI // LEONIDA NIGHTS','APECITY · NAVI MUMBAI','DUO_SIGNAL / LIVE'],
-    games: ['FORMULA 1 // LIGHTS OUT','APECITY ESPORTS · SIM RACING','PIT WALL / TELEMETRY'],
-    zones: ['CITY SWING // ZONE SELECT','APECITY · NAVI MUMBAI','WEBLINE / TRAJECTORY'],
-    about: ['THUNDER // THE ARENA','APECITY · NAVI MUMBAI','STORM SYSTEM / ONLINE'],
-    esports: ['ESPORTS // HALL OF LEGENDS','INDIA · COMMUNITY · COMPETITION','ROSTER SIGNAL / LOCKED']
+    home: ['GTA VI // LEONIDA NIGHTS','APECITY · NAVI MUMBAI','DUO SIGNAL / LIVE','VQRLujxTm3c',20,'Jason and Lucia in Rockstar Games GTA VI Trailer 2'],
+    games: ['FORMULA 1 // LIGHTS OUT','APECITY ESPORTS · SIM RACING','PIT WALL / TELEMETRY','CT2_P2DZBR0',8,'Brad Pitt in the official F1 The Movie trailer'],
+    zones: ['CITY SWING // ZONE SELECT','APECITY · NAVI MUMBAI','WEBLINE / TRAJECTORY','JfVOs4VSpmA',36,'Tom Holland and Zendaya in the official Spider-Man No Way Home trailer'],
+    about: ['THUNDER // THE ARENA','APECITY · NAVI MUMBAI','STORM SYSTEM / ONLINE','ue80QwXMRHg',16,'Chris Hemsworth in the official Thor Ragnarok trailer'],
+    esports: ['ESPORTS // HALL OF LEGENDS','INDIA · COMMUNITY · COMPETITION','ROSTER SIGNAL / LOCKED','qZruJ54N0JY',0,'Indian esports players at the WCG National Showdown']
   };
   const introTimes = {home:3200,games:3500,zones:3200,about:3200,esports:3600};
   const runPageIntro = page => {
     const copy=introCopy[page]; if(!copy)return;
     const key=`apecity-intro-${page}`; document.querySelector('.intro')?.remove();
-    if(sessionStorage.getItem(key)||reduceMotion)return;
-    sessionStorage.setItem(key,'1');
+    if(readStore(sessionStorage,key)||reduceMotion)return;
+    writeStore(sessionStorage,key,'1');
     const overlay=document.createElement('div'); overlay.className=`intro page-intro page-intro-${page}`; overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-label',`${page} page intro`);
     const names=page==='esports'?'<div class="intro-roster"><b>JONATHAN</b><b>SCOUT</b><b>MORTAL</b><b>AKOP</b></div>':'';
     const lights=page==='games'?'<div class="start-gantry" aria-label="Formula racing start lights"><i></i><i></i><i></i><i></i><i></i></div><strong class="lights-call">LIGHTS OUT<br>AND AWAY WE GO</strong><div class="intro-telemetry"><span>SPEED <b>312</b></span><span>RPM <b>14,200</b></span><span>GEAR <b>8</b></span><span>ERS <b>50%</b></span></div>':'';
     const electric=page==='about'?'<div class="storm-bolt storm-bolt-a"></div><div class="storm-bolt storm-bolt-b"></div><div class="shock-ring"></div>':'';
     const web=page==='zones'?'<svg class="intro-web" viewBox="0 0 800 600" aria-hidden="true"><path d="M0 0 Q400 500 800 0 M0 140 Q400 590 800 140 M400 0 Q280 300 0 600 M400 0 Q520 300 800 600"/></svg><div class="intro-swing-silhouette">SPIDER<br><i>ZONE</i></div><div class="skyline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>':'';
     const duo=page==='home'?'<div class="intro-duo"><i>JASON</i><b>&</b><i>LUCIA</i></div>':'';
-    overlay.innerHTML=`<div class="intro-atmosphere"></div>${electric}${web}<div class="intro-frame"><span>${copy[2]}</span><span>01 — 05</span></div><div class="intro-core"><p class="intro-kicker">${copy[1]}</p><h2>${copy[0]}</h2>${duo}${names}${lights}<div class="intro-progress"><i></i></div><small class="intro-status">APECITY OS · ${copy[2]}</small></div><button class="intro-skip" type="button">Skip intro <span>↗</span></button>`;
+    const clipId=copy[3],startAt=copy[4],clipTitle=copy[5];
+    const footage=`<div class="intro-footage"><img class="intro-poster" src="https://i.ytimg.com/vi/${clipId}/maxresdefault.jpg" alt="" aria-hidden="true"><iframe title="${clipTitle}" src="https://www.youtube-nocookie.com/embed/${clipId}?autoplay=1&amp;mute=1&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;start=${startAt}&amp;loop=1&amp;playlist=${clipId}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+    overlay.innerHTML=`${footage}<div class="intro-atmosphere"></div>${electric}${web}<div class="intro-frame"><span>${copy[2]}</span><span>01 — 05</span></div><div class="intro-core"><p class="intro-kicker">${copy[1]}</p><h2>${copy[0]}</h2>${duo}${names}${lights}<div class="intro-progress"><i></i></div><small class="intro-status">APECITY OS · ${copy[2]}</small></div><button class="intro-skip" type="button">Skip intro <span>↗</span></button>`;
     document.body.append(overlay); const duration=introTimes[page]||3200, started=performance.now(); let raf=0, closed=false;
     const finish=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);overlay.classList.add('intro-out');setTimeout(()=>overlay.remove(),720);};
     const tick=now=>{if(closed)return;overlay.style.setProperty('--boot-progress',`${Math.min(100,(now-started)/duration*100)}%`);if(now-started>=duration)finish();else raf=requestAnimationFrame(tick);};
@@ -43,8 +47,8 @@
   themeButton.type='button';themeButton.className='theme-toggle';themeButton.setAttribute('aria-label','Switch to light mode');
   headInner?.append(themeButton);
   const applyTheme=theme=>{const light=theme==='light';document.body.classList.toggle('theme-light',light);themeButton.textContent=light?'☾ Dark':'☼ Light';themeButton.setAttribute('aria-pressed',String(light));themeButton.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');};
-  applyTheme(localStorage.getItem('apecity-theme')||'dark');
-  themeButton.addEventListener('click',()=>{const next=document.body.classList.contains('theme-light')?'dark':'light';localStorage.setItem('apecity-theme',next);applyTheme(next);});
+  applyTheme(readStore(localStorage,'apecity-theme')||'dark');
+  themeButton.addEventListener('click',()=>{const next=document.body.classList.contains('theme-light')?'dark':'light';writeStore(localStorage,'apecity-theme',next);applyTheme(next);});
 
   // Autoplay game/venue reels only while in view. They are always muted; music is separate.
   const reelObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => {
@@ -179,7 +183,7 @@
       document.title=parsed.title||document.title; document.body.dataset.page=parsed.body.dataset.page||'page';
       runPageIntro(document.body.dataset.page);
       const path=new URL(url,location.href).pathname.split('/').pop(); $$('.nav a').forEach(a=>{const selected=new URL(a.href,location.href).pathname.split('/').pop()===path; if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-      history.pushState({},'',url); scrollTo({top:0,behavior:reduceMotion?'instant':'smooth'}); setMenu(false);
+      history.pushState({},'',url); scrollTo({top:0,behavior:reduceMotion?'instant':'smooth'}); setMenu(false); if(playing) setTimeout(()=>player?.resume(),160);
       if($('.universe-shell')){renderWorld('gta');startWorldCycle();}
       $$('iframe[src*="youtube-nocookie.com/embed/"]',nextMain).filter(frame=>!frame.closest('.hero-media')).forEach(frame=>{const u=new URL(frame.src),id=u.pathname.match(/\/embed\/([^/]+)/)?.[1];if(!id)return;const reel=document.createElement('div');reel.className='autoplay-reel video-reel';reel.dataset.youtube=id;reel.dataset.label=frame.title||'Muted game trailer';reel.dataset.poster=videoPosters[id]||'images/arena-orange.jpg';const img=document.createElement('img');img.src=reel.dataset.poster;img.alt=`${reel.dataset.label} preview`;img.loading='lazy';reel.append(img);frame.replaceWith(reel);});
       $$('[data-youtube]',nextMain).forEach(reel=>{const poster=$('img',reel);if(poster)reel.dataset.poster=poster.getAttribute('src');reelObserver?.observe(reel);});

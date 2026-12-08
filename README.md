@@ -19,7 +19,7 @@ Put local photos in `images/`. Replace the hero and reel `data-youtube` IDs with
 
 The music picker uses Spotify's iframe API. Music is started only after a visitor selects a track; the compact dock stays available for changing or stopping playback. The iframe is kept mounted so playback can continue during in-site page transitions. Dark mode is the default; the header switch remembers an optional light-mode choice.
 
-Home, Games, Zones, About and Esports each have their own short intro overlay, shown once per session per page and skippable at any time. The scenes are CSS-built motion treatments; add only licensed media to the optional local media slots.
+Home, Games, Zones, About and Esports each have their own short intro overlay, shown once per session per page and skippable at any time. The intros embed official trailers or event footage from YouTube (GTA VI / Rockstar Games, F1 The Movie, Spider-Man: No Way Home, Thor: Ragnarok, and the WCG National Showdown) with muted autoplay and CSS HUD effects. The clips remain hosted by their publishers; the site does not download or rehost them.
 
 ## Pricing and venue facts
 
