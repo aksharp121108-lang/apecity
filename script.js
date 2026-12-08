@@ -7,7 +7,7 @@
 
   // Each featured page gets one short, skippable intro per browser session.
   const introCopy = {
-    home: ['WELCOME TO LEONIDA // APECITY','GTA VI · JASON & LUCIA','DUO SIGNAL / LIVE','VQRLujxTm3c',20,'Jason and Lucia in Rockstar Games GTA VI Trailer 2'],
+    home: ['WELCOME TO<br>LEONIDA // APECITY','GTA VI · JASON & LUCIA','DUO SIGNAL / LIVE','VQRLujxTm3c',20,'Jason and Lucia in Rockstar Games GTA VI Trailer 2'],
     games: ['FORMULA 1 // LIGHTS OUT','APECITY ESPORTS · SIM RACING','PIT WALL / TELEMETRY','CT2_P2DZBR0',8,'Brad Pitt in the official F1 The Movie trailer'],
     zones: ['CITY SWING // ZONE SELECT','APECITY · NAVI MUMBAI','WEBLINE / TRAJECTORY','JfVOs4VSpmA',36,'Tom Holland and Zendaya in the official Spider-Man No Way Home trailer'],
     about: ['THUNDER // THE ARENA','APECITY · NAVI MUMBAI','STORM SYSTEM / ONLINE','ue80QwXMRHg',16,'Chris Hemsworth in the official Thor Ragnarok trailer'],
@@ -21,7 +21,7 @@
     if(readStore(sessionStorage,key))return;
     writeStore(sessionStorage,key,'1');
     const overlay=document.createElement('div'); overlay.className=`intro page-intro page-intro-${page}`; overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-label',`${page} page intro`);
-    const names=page==='esports'?'<div class="intro-roster"><b>JONATHAN</b><b>SCOUT</b><b>MORTAL</b><b>AKOP</b></div>':'';
+    const names=page==='esports'?'<div class="intro-roster" aria-label="Indian esports players"><a href="https://www.youtube.com/watch?v=naD-CebQUnA" target="_blank" rel="noopener"><img src="images/player-jonathan.jpg" alt="Jonathan Amaral in a GodLike esports jersey"><b>JONATHAN</b><small>WATCH GAMEPLAY ↗</small></a><a href="https://www.youtube.com/@Sc0utOP" target="_blank" rel="noopener"><img src="images/player-scout.png" alt="ScoutOP in a Fnatic esports jersey"><b>SCOUT</b><small>WATCH GAMEPLAY ↗</small></a><a href="https://www.youtube.com/@MortaLyt" target="_blank" rel="noopener"><img src="images/player-mortal.png" alt="MortaL in an esports jersey"><b>MORTAL</b><small>WATCH GAMEPLAY ↗</small></a><a href="https://www.youtube.com/channel/UCQfBN7Ut5TiZJAhMo_Rgfyw" target="_blank" rel="noopener"><img src="images/player-snax.jpg" alt="Snax in an S8UL shirt"><b>SNAX</b><small>WATCH GAMEPLAY ↗</small></a><a href="https://www.youtube.com/@goblinbgmi" target="_blank" rel="noopener"><img src="images/player-goblin.jpg" alt="Goblin in a Team SouL jersey"><b>GOBLIN</b><small>WATCH GAMEPLAY ↗</small></a></div>':'';
     const lights=page==='games'?'<div class="start-gantry" aria-label="Formula racing start lights"><i></i><i></i><i></i><i></i><i></i></div><strong class="lights-call">LIGHTS OUT<br>AND AWAY WE GO</strong><div class="intro-telemetry"><span>SPEED <b>312</b></span><span>RPM <b>14,200</b></span><span>GEAR <b>8</b></span><span>ERS <b>50%</b></span></div>':'';
     const electric=page==='about'?'<div class="storm-bolt storm-bolt-a"></div><div class="storm-bolt storm-bolt-b"></div><div class="shock-ring"></div>':'';
     const web=page==='zones'?'<svg class="intro-web" viewBox="0 0 800 600" aria-hidden="true"><path d="M0 0 Q400 500 800 0 M0 140 Q400 590 800 140 M400 0 Q280 300 0 600 M400 0 Q520 300 800 600"/></svg><div class="intro-swing-silhouette">SPIDER<br><i>ZONE</i></div><div class="skyline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>':'';
@@ -148,6 +148,9 @@
   musicButton?.addEventListener('click', () => { if (playing) setMusicDrawer(false); else { const opening=!dock.classList.contains('open'); setMusicDrawer(opening); if(opening)ensureSpotify(); } });
   $('.music-close')?.addEventListener('click', stopMusic); $('.music-stop')?.addEventListener('click', stopMusic); $('.music-change')?.addEventListener('click', () => setMusicDrawer(true));
   window.onSpotifyIframeApiReady = api => api.createController(mount, { uri: (pendingTrack || tracks[0]).uri, width: '300', height: '80' }, controller => { player=controller; player.addListener('playback_started',()=>{if(!playRequested)return;clearTimeout(playbackTimer);playRequested=false;playing=true;setMusicDrawer(false);mini?.removeAttribute('hidden');mini?.classList.add('playing');if($('.music-status'))$('.music-status').textContent=`Playing: ${pendingTrack?.label||'selected track'}`;}); player.addListener('ready',()=>{if(playRequested&&pendingTrack){player.loadUri(pendingTrack.uri,false,pendingTrack.startAt||0);player.resume();}}); if (pendingTrack && playRequested) { player.loadUri(pendingTrack.uri,false,pendingTrack.startAt||0); player.resume(); } });
+  // Warm the silent controller while the page loads, so a track tap reaches a ready player.
+  // The drawer stays visually closed and no audio starts until the visitor chooses a track.
+  ensureSpotify();
 
   // Reveal movement only when the user has not asked for reduced motion.
   const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('seen'); revealObserver.unobserve(entry.target); } }), { threshold:.12 }) : null;

@@ -116,4 +116,46 @@ body.theme-light .music-control,body.theme-light .music-mini,body.theme-light .m
 .music-dock #spotify-player iframe{position:relative!important;inset:auto!important;width:100%!important;height:80px!important;border:0!important;opacity:1!important;pointer-events:auto!important}
 @media(max-width:520px){.intro-countdown{gap:8px;padding:10px 8px;font-size:8px}.intro-countdown b{font-size:9px}.intro-roster{gap:7px}.music-dock{max-height:78vh}}
 @media(prefers-reduced-motion:reduce){.page-intro-home.intro-out{transition:none!important}}
-.floor-photo img{filter:contrast(1.06) saturate(1.03);image-rendering:auto}
+.floor-photo img{filter:contrast(1.06) saturate(1.03);image-rendering:auto}/* Clear framing for the Leonida title, full landscape trailer and the complete pair. */
+.intro-footage iframe{width:min(100vw,177.7778vh);height:min(100vh,56.25vw);transform:translate(-50%,-50%)}
+.page-intro-home .intro-core{position:absolute;top:15vh;left:50%;width:min(780px,94vw);height:min(68vh,590px);padding:0 10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;transform:translateX(-50%)}
+.page-intro-home .intro-core h2{max-width:min(760px,92vw);margin:12px auto 0;font-size:clamp(32px,7vw,84px);line-height:.92;animation:leonidaMask 1.7s .4s both;text-shadow:0 0 32px #ed775d66,0 8px 52px #08090bcc}
+.page-intro-home .intro-duo{height:auto;min-height:52px;margin:auto auto 5px;text-shadow:0 3px 22px #050609}
+.page-intro-home .intro-countdown{margin:0 auto 7px}
+.page-intro-home .intro-progress{width:min(500px,76vw);margin:0 auto 10px}
+.page-intro-home .intro-status{font-size:9px;text-shadow:0 2px 12px #000}
+
+/* Five real player portraits make the esports intro specific and immediately legible. */
+.page-intro-esports .intro-core{width:min(1120px,94vw)}
+.page-intro-esports .intro-core h2{font-size:clamp(32px,6vw,70px);margin:10px auto}
+.page-intro-esports .intro-roster{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2vw,14px);width:min(960px,92vw);margin:clamp(12px,2.5vh,24px) auto;perspective:none}
+.page-intro-esports .intro-roster a{position:relative;display:flex;min-width:0;height:clamp(145px,25vh,220px);flex-direction:column;justify-content:flex-end;overflow:hidden;border:1px solid #ffffff38;background:#111318;color:#fff;text-decoration:none;opacity:0;transform:translateY(35px) rotate(-2deg);animation:rosterSlam 1.2s cubic-bezier(.16,1,.3,1) forwards;box-shadow:0 10px 40px #0008}
+.page-intro-esports .intro-roster a:nth-child(1){animation-delay:.4s;border-color:#d89b52}.page-intro-esports .intro-roster a:nth-child(2){animation-delay:.75s;border-color:#65d6ea}.page-intro-esports .intro-roster a:nth-child(3){animation-delay:1.1s;border-color:#85d28d}.page-intro-esports .intro-roster a:nth-child(4){animation-delay:1.45s;border-color:#df805c}.page-intro-esports .intro-roster a:nth-child(5){animation-delay:1.8s;border-color:#a9cb6c}
+.page-intro-esports .intro-roster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%;filter:saturate(.84);transition:transform .4s ease}
+.page-intro-esports .intro-roster a:hover img{transform:scale(1.06)}
+.page-intro-esports .intro-roster a:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(180deg,transparent,#08090bef)}
+.page-intro-esports .intro-roster b,.page-intro-esports .intro-roster small{z-index:1;position:relative;padding:0 6px;text-align:left;text-shadow:0 2px 10px #000}
+.page-intro-esports .intro-roster b{font:800 clamp(13px,2vw,23px)/1 'Barlow Condensed',sans-serif;letter-spacing:.06em}
+.page-intro-esports .intro-roster small{padding-top:6px;padding-bottom:10px;color:#f0a36c;font:600 clamp(6px,.7vw,8px) 'DM Sans',sans-serif;letter-spacing:.08em}
+
+/* Photo-led player cards on the full esports page. */
+.roster-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.roster-card{min-height:430px;padding:0 15px 20px}
+.roster-card .roster-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 19%;z-index:0;transition:transform .55s ease,filter .55s ease;filter:saturate(.82)}
+.roster-card:hover .roster-photo{transform:scale(1.045);filter:saturate(1)}
+.roster-card:before{z-index:1;background:linear-gradient(180deg,#05070a12 15%,#05070a25 38%,#05070adf 100%);opacity:1}
+.roster-copy{z-index:2}.roster-copy p{color:#e0ddd7}.roster-copy a{display:inline-block;margin-top:11px;color:var(--roster);font-size:10px;font-weight:700;letter-spacing:.05em;text-decoration:none}.roster-copy a:hover{text-decoration:underline}.roster-index{z-index:2;color:#ffffffc4;text-shadow:0 2px 12px #000}
+.roster-snax{--roster:#e48b63}.roster-goblin{--roster:#a9cb6c}
+@media (min-width:901px) and (max-width:1150px){.roster-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.page-intro-esports .intro-roster{grid-template-columns:repeat(3,minmax(0,1fr));width:min(570px,92vw)}.page-intro-esports .intro-roster a{height:clamp(125px,22vh,185px)}}
+@media (max-width:560px){.page-intro-home .intro-core{top:12vh;height:76vh}.page-intro-home .intro-core h2{font-size:clamp(31px,9vw,48px)}.page-intro-esports .intro-core{top:50%;transform:translate(-50%,-50%)}.page-intro-esports .intro-roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.page-intro-esports .intro-roster a{height:clamp(110px,18vh,145px)}.page-intro-esports .intro-roster a:nth-child(4){grid-column:1/2}.page-intro-esports .intro-roster a:nth-child(5){grid-column:2/3}.roster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.roster-card{min-height:360px;padding-inline:12px}.roster-copy h3{font-size:29px}}
+@media (max-width:420px){.roster-grid{grid-template-columns:1fr}.roster-card{min-height:390px}}
+@media(prefers-reduced-motion:reduce){.page-intro-esports .intro-roster a,.roster-card .roster-photo{animation:none!important;transition:none!important}.page-intro-esports .intro-roster a{opacity:1;transform:none}}
+/* Keep Spotify's direct play control in view, even on short phone screens. */
+.music-dock{max-height:min(78svh,640px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d47748 #15171a}
+.music-dock{display:block;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.music-dock.open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0)}
+.music-dock #spotify-player{position:sticky!important;top:0;background:#101114;padding:4px 0;}
+.music-dock .music-tracklist{margin-top:8px}
+.page-intro-esports .intro-roster b{opacity:1;transform:none;animation:none}
+@media(max-width:520px){.music-dock{max-height:76svh;right:10px;bottom:70px;width:calc(100vw - 20px);padding:10px}.music-dock #spotify-player{z-index:3!important}}

@@ -33,3 +33,8 @@ Venue equipment, prices, menu, hours and contact details can change. Confirm wit
 ## Attribution
 
 Game titles, character names, screenshots and trailers belong to their respective publishers. This independent student project is not affiliated with those publishers or an official ApeCity booking service.
+
+
+Esports portraits are locally bundled for display and credited in esports.html: Jonathan (Red Bull), Scout (iQOO), Mortal (eSports Handout), Snax (Digital Terminal), and Goblin (India Gaming Awards). Player cards link to their public video channels or an official video.
+
+The Spotify controller is positioned at the top of the music drawer so its fallback play controls remain visible on short screens; page navigation keeps playback mounted.
