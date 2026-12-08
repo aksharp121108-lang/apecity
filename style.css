@@ -410,3 +410,8 @@ section { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
 .photo:hover { filter: saturate(1.13) contrast(1.04); }
 .site-head { background: rgba(8,8,9,.94); }
 .btn { letter-spacing: .02em; }
+.ph-pc { background-image: url("https://media.licdn.com/dms/image/sync/v2/D4D27AQGynRgHxwj-rA/articleshare-shrink_800/B4DZbFIE.RHEAI-/0/1747063951543?e=2147483647&t=v80zqz1YmraNSavJ9H0daCF2OIFhcs_Kl10R8w7U80w&v=beta"), url(images/pc.jpg), linear-gradient(135deg,#0e2a22,#35e08a 190%); }
+.ph-ps5 { background-image: url("https://media.licdn.com/dms/image/v2/D4D22AQHuZtKi4W8vTQ/feedshare-shrink_800/B4DZcgtHYxHMAg-/0/1748600390001?e=2147483647&t=4KaVVyk1PE0UcmK7qj9g1U3iZDA5oGjMuNGi_48GU0I&v=beta"), url(images/ps5.jpg), linear-gradient(135deg,#0d1a33,#4f7cff 190%); }
+.ph-sim { background-image: url("https://res.cloudinary.com/dwzmsvp7f/image/upload/f_auto%2Cw_1280/c_crop%2Cg_custom%2Fv1752232265%2Filvblbj8bnkclmwbtjfd.jpg"), url(images/sim.jpg), linear-gradient(135deg,#2a0d12,#ff3b6b 190%); }
+.ph-nest { background-image: url("https://media.licdn.com/dms/image/v2/D4D22AQHuZtKi4W8vTQ/feedshare-shrink_800/B4DZcgtHYxHMAg-/0/1748600390001?e=2147483647&t=4KaVVyk1PE0UcmK7qj9g1U3iZDA5oGjMuNGi_48GU0I&v=beta"), url(images/nest.jpg), linear-gradient(135deg,#33180d,#ffa24d 190%); }
+.ph-cafe { background-image: url("https://media.licdn.com/dms/image/v2/D4D22AQHuZtKi4W8vTQ/feedshare-shrink_800/B4DZcgtHYxHMAg-/0/1748600390001?e=2147483647&t=4KaVVyk1PE0UcmK7qj9g1U3iZDA5oGjMuNGi_48GU0I&v=beta"), url(images/cafe.jpg), linear-gradient(135deg,#2a1c0a,#ffd27a 200%); }
