@@ -1,1 +1,1 @@
-Place owner-approved hero.mp4 and tour.mp4 files here when they are available. The home page removes each optional video block cleanly if the file is not present.
+The homepage has a muted, looping ApeCity arena-tour video with a play/pause control and a local poster image. Trailer embeds on the Games page are separate videos and wait for the visitor to press play. The music control uses Spotify audio only; it never opens a YouTube video. Owner-approved local MP4s can be stored here and referenced with a relative path if the venue supplies them.
