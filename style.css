@@ -249,3 +249,57 @@ body.theme-light .music-control,body.theme-light .music-mini,body.theme-light .m
 @keyframes musicPulse{to{transform:scale(1.16);text-shadow:0 0 22px #e28a42}}
 @media(max-width:700px){.page-intro-home .intro-home-footage .intro-poster{object-fit:contain;object-position:center}.page-intro-home .intro-home-footage .intro-backdrop{object-fit:cover}.page-intro-esports .intro-roster{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.music-control.is-playing:hover:after{animation:none}.page-intro-esports .intro-esports-video{display:none}.page-intro-esports .intro-esports-footage{background:#08090b url('images/watch-crowd-4.webp') center/cover no-repeat}}
+/* Last-mile intro visibility fix: keep the real artwork above its fallback haze. */
+.page-intro-home .intro-home-footage{
+  z-index:0!important;
+  background-color:#141017!important;
+  background-image:url('images/gta-vi-intro.jpg'),url('images/gta-vi.jpg')!important;
+  background-position:center,center!important;
+  background-size:cover,cover!important;
+}
+.page-intro-home .intro-home-footage .intro-backdrop{
+  z-index:0!important;opacity:1!important;filter:blur(14px) brightness(.42)!important;
+}
+.page-intro-home .intro-home-footage .intro-poster{
+  z-index:1!important;display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center 43%!important;opacity:1!important;
+  visibility:visible!important;filter:none!important;
+}
+.page-intro-home .intro-home-footage:after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(0deg,#08090be8 0%,#08090b82 21%,transparent 57%,#08090b25 100%),linear-gradient(90deg,#08090b24,transparent 55%,#08090b1c);
+}
+.page-intro-home .intro-core{
+  position:absolute!important;inset:auto 0 max(4vh,env(safe-area-inset-bottom))!important;
+  z-index:3!important;width:100%!important;height:auto!important;max-width:none!important;
+  padding:0 5vw!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-end!important;transform:none!important;
+}
+.page-intro-home .intro-core h2{
+  max-width:94vw!important;margin:8px auto!important;font-size:clamp(34px,6.8vw,76px)!important;
+  line-height:.9!important;text-shadow:0 4px 32px #050609!important;
+}
+.page-intro-home .intro-duo{height:auto!important;min-height:0!important;margin:8px auto 2px!important}
+.page-intro-home .intro-countdown{margin:8px auto 4px!important}
+.page-intro-home .intro-progress{margin:12px auto 6px!important}
+.page-intro-esports .intro-esports-footage{background:#12100f url('images/watch-crowd-4.webp') center/cover no-repeat!important}
+.page-intro-esports .intro-esports-video{z-index:1!important;opacity:.62!important}
+.page-intro-esports .intro-esports-youtube{
+  position:absolute!important;inset:0!important;z-index:2!important;width:100%!important;height:100%!important;
+  left:0!important;top:0!important;transform:none!important;border:0!important;opacity:.72!important;
+  pointer-events:none!important;
+}
+.page-intro-esports .intro-atmosphere{z-index:1!important;opacity:.3!important}
+.page-intro-esports .intro-core{z-index:3!important}
+@media(max-width:700px){
+  .page-intro-home .intro-home-footage .intro-poster{object-fit:contain!important;object-position:center center!important}
+  .page-intro-home .intro-home-footage .intro-backdrop{object-fit:cover!important;object-position:center!important}
+  .page-intro-home .intro-core{inset:auto 0 max(3vh,env(safe-area-inset-bottom))!important;padding:0 4vw!important}
+  .page-intro-home .intro-core h2{font-size:clamp(32px,8.5vw,55px)!important;line-height:.94!important}
+  .page-intro-home .intro-frame{top:max(3vh,env(safe-area-inset-top))!important}
+  .page-intro-esports .intro-esports-youtube{opacity:.55!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-intro-esports .intro-esports-youtube{display:none!important}
+  .page-intro-esports .intro-esports-footage{background-image:url('images/watch-crowd-4.webp')!important}
+}

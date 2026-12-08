@@ -16,7 +16,7 @@
   const runPageIntro = page => {
     const copy=introCopy[page]; if(!copy)return;
     // Version the session key so the refreshed intro is shown after this release.
-    const key=`apecity-intro-v5-${page}`; document.querySelector('.intro')?.remove();
+    const key=`apecity-intro-v7-${page}`; document.querySelector('.intro')?.remove();
     if(readStore(sessionStorage,key))return;
     writeStore(sessionStorage,key,'1');
     const overlay=document.createElement('div'); overlay.className=`intro page-intro page-intro-${page}`; overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-label',`${page} page intro`);
@@ -25,18 +25,20 @@
     const web=page==='zones'?'<svg class="intro-web" viewBox="0 0 800 600" aria-hidden="true"><path d="M0 0 Q400 500 800 0 M0 140 Q400 590 800 140 M400 0 Q280 300 0 600 M400 0 Q520 300 800 600"/></svg><div class="intro-swing-silhouette">SPIDER<br><i>ZONE</i></div><div class="skyline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>':'';
     const duo=page==='home'?'<div class="intro-duo"><i>JASON</i><b>&</b><i>LUCIA</i></div>':'';
     const sceneImage=copy[3];
+    const atmosphere=page==='home'?'':'<div class="intro-atmosphere"></div>';
     const footage=page==='games'
       ? '<div class="intro-footage intro-f1-footage"><video class="intro-f1-video" autoplay muted loop playsinline preload="auto" poster="images/f1-25.jpg"><source src="videos/f1-car-intro.mp4" type="video/mp4"></video></div>'
       : page==='esports'
-        ? '<div class="intro-footage intro-esports-footage"><video class="intro-esports-video" autoplay muted loop playsinline preload="metadata" poster="images/watch-crowd-4.webp"><source src="videos/esports-lan-intro.mp4" type="video/mp4"></video></div>'
+      ? '<div class="intro-footage intro-esports-footage"><video class="intro-esports-video" autoplay muted loop playsinline preload="metadata" poster="images/watch-crowd-4.webp"><source src="videos/esports-lan-intro.mp4" type="video/mp4"></video><iframe class="intro-esports-youtube" title="Indian esports LAN event footage" src="https://www.youtube-nocookie.com/embed/bsVF9BV_Zd0?autoplay=1&amp;mute=1&amp;controls=0&amp;loop=1&amp;playlist=bsVF9BV_Zd0&amp;playsinline=1&amp;modestbranding=1&amp;rel=0&amp;iv_load_policy=3&amp;disablekb=1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe></div>'
       : page==='home'
         ? '<div class="intro-footage intro-home-footage"><img class="intro-backdrop" src="'+sceneImage+'" alt="" aria-hidden="true"><img class="intro-poster" src="'+sceneImage+'" alt="" aria-hidden="true"></div>'
         : '<div class="intro-footage"><img class="intro-poster" src="'+sceneImage+'" alt="" aria-hidden="true"></div>';
     const audioControl=page==='games'?'<button class="intro-audio-toggle" type="button" aria-pressed="false">Enable engine audio</button>':'';
     const countdown=page==='home'?'<div class="intro-countdown"><span>LEONIDA SIGNAL / LOCK-ON</span><b>00D : 00H : 00M : 09S</b></div>':'';
-    overlay.innerHTML=`${footage}<div class="intro-atmosphere"></div>${electric}${web}<div class="intro-frame"><span>${copy[2]}</span><span>APECITY // ${page.toUpperCase()}</span></div><div class="intro-core"><p class="intro-kicker">${copy[1]}</p><h2>${copy[0]}</h2>${duo}${names}${lights}${audioControl}${countdown}<div class="intro-progress"><i></i></div><small class="intro-status">APECITY OS · ${copy[2]}</small></div><button class="intro-skip" type="button">Skip intro <span>↗</span></button>`;
+    overlay.innerHTML=`${footage}${atmosphere}${electric}${web}<div class="intro-frame"><span>${copy[2]}</span><span>APECITY // ${page.toUpperCase()}</span></div><div class="intro-core"><p class="intro-kicker">${copy[1]}</p><h2>${copy[0]}</h2>${duo}${names}${lights}${audioControl}${countdown}<div class="intro-progress"><i></i></div><small class="intro-status">APECITY OS · ${copy[2]}</small></div><button class="intro-skip" type="button">Skip intro <span>↗</span></button>`;
     document.body.append(overlay); const duration=reduceMotion?2200:(introTimes[page]||7800), started=performance.now(); let raf=0, closed=false;
-    const raceVideo=$('.intro-f1-video',overlay), audioToggle=$('.intro-audio-toggle',overlay);
+    const raceVideo=$('.intro-f1-video',overlay), audioToggle=$('.intro-audio-toggle',overlay), homeImages=$$('.page-intro-home .intro-home-footage img',overlay);
+    homeImages.forEach(img=>img.addEventListener('error',()=>{if(img.dataset.fallback)return;img.dataset.fallback='used';img.src='images/gta-vi.jpg';}));
     let engineSound=null;
     const stopEngineSound=()=>{if(!engineSound)return;const sound=engineSound;engineSound=null;const now=sound.context.currentTime;sound.gain.gain.cancelScheduledValues(now);sound.gain.gain.setTargetAtTime(0,now,.08);setTimeout(()=>{try{sound.engine.stop();sound.lfo.stop();sound.context.close()}catch{}},350);};
     const startEngineSound=async()=>{const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!AudioContextClass){raceVideo.muted=false;await raceVideo.play();return false;}const context=new AudioContextClass(),gain=context.createGain(),filter=context.createBiquadFilter(),engine=context.createOscillator(),lfo=context.createOscillator(),lfoDepth=context.createGain();filter.type='lowpass';filter.frequency.value=260;filter.Q.value=.7;gain.gain.value=0;engine.type='sawtooth';engine.frequency.value=68;lfo.type='sine';lfo.frequency.value=2.4;lfoDepth.gain.value=17;lfo.connect(lfoDepth);lfoDepth.connect(engine.frequency);engine.connect(filter);filter.connect(gain);gain.connect(context.destination);engine.start();lfo.start();engineSound={context,gain,engine,lfo};await context.resume();gain.gain.setTargetAtTime(.075,context.currentTime,.18);return true;};

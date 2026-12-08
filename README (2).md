@@ -4,11 +4,11 @@ A static, multi-page student website about ApeCity in Navi Mumbai. Open `index.h
 
 ## Intro media
 
-The intros use bundled assets and CSS motion; no intro embeds YouTube or trailer footage. The home intro uses a wide Jason and Lucia image from Rockstar's official media page. The esports intro layers player portraits over a local LAN gaming clip. The Games intro uses local Formula car footage. Both clips are included in `videos/` and have no YouTube dependency.
+The home intro uses full-screen Jason and Lucia artwork, with a second image fallback and a softened full-bleed background for narrow screens. Its refreshed session key makes the corrected intro appear after this update. The esports intro layers its player portraits over local LAN footage and a muted YouTube embed of the WCG National Showdown India 2025 LAN; if YouTube is unavailable, the local video and poster remain underneath. The Games intro uses local Formula car footage. The two local video clips are included in `videos/`.
 
 The Formula car clip is by Dylan Spangler on Pexels: https://www.pexels.com/video/montreal-grand-prix-17324151/ . The esports clip is by RDNE Stock project on Pexels: https://www.pexels.com/video/young-men-in-video-gaming-tournament-7915034/ . Autoplay starts muted; the F1 intro's Enable engine audio button turns on the clip audio and a light synthesized engine note. Browsers require that tap before sound can start.
 
-Separate arena and game reels elsewhere on the site may still use YouTube; those are not part of an intro.
+Other arena and game reels elsewhere on the site may also use YouTube. The esports intro embed is muted and does not display player controls.
 
 ## Music and pricing
 
