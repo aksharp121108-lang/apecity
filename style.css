@@ -415,3 +415,38 @@ section { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
 .ph-sim { background-image: url("https://res.cloudinary.com/dwzmsvp7f/image/upload/f_auto%2Cw_1280/c_crop%2Cg_custom%2Fv1752232265%2Filvblbj8bnkclmwbtjfd.jpg"), url(images/sim.jpg), linear-gradient(135deg,#2a0d12,#ff3b6b 190%); }
 .ph-nest { background-image: url("https://media.licdn.com/dms/image/v2/D4D22AQHuZtKi4W8vTQ/feedshare-shrink_800/B4DZcgtHYxHMAg-/0/1748600390001?e=2147483647&t=4KaVVyk1PE0UcmK7qj9g1U3iZDA5oGjMuNGi_48GU0I&v=beta"), url(images/nest.jpg), linear-gradient(135deg,#33180d,#ffa24d 190%); }
 .ph-cafe { background-image: url("https://media.licdn.com/dms/image/v2/D4D22AQHuZtKi4W8vTQ/feedshare-shrink_800/B4DZcgtHYxHMAg-/0/1748600390001?e=2147483647&t=4KaVVyk1PE0UcmK7qj9g1U3iZDA5oGjMuNGi_48GU0I&v=beta"), url(images/cafe.jpg), linear-gradient(135deg,#2a1c0a,#ffd27a 200%); }
+
+/* Full visual refresh: black glass, ember orange and photography first. */
+:root { --bg:#050506; --panel:#0d0d0f; --panel-2:#151518; --line:#30251f; --text:#fff8f1; --muted:#c2b7ac; --orange:#ff5b1f; --orange-2:#ff9a43; --green:#ef7b32; --radius:18px; }
+body { background:radial-gradient(ellipse at 80% 0%,rgba(255,91,31,.08),transparent 35%),var(--bg); }
+.site-head { border-color:rgba(255,124,53,.24); box-shadow:0 14px 38px #0008; }
+.brand { font-size:2.15rem; letter-spacing:.15em; }
+.brand::after { color:#ffb080; font-size:.62rem; }
+.hero { min-height:94svh; }
+.hero::before { opacity:.16; background-size:76px 76px; }
+.hero::after { opacity:.72; mix-blend-mode:normal; background:linear-gradient(90deg,#050506f2 0%,#050506ad 45%,#05050635 100%),url("https://img.gurugamer.com/resize/1200x-/2025/05/08/cyberpowerpc-is-powering-indias-first-org-led-espo-f2dc.jpg") center/cover; animation:hero-drift 24s ease-in-out infinite alternate; }
+@keyframes hero-drift { from{background-position:center,48% 50%;filter:saturate(.85)} to{background-position:center,56% 48%;filter:saturate(1.2)} }
+.hero .wrap { max-width:1180px; padding-block:clamp(8rem,20vh,14rem); }
+.hero h1 { font-size:clamp(5.2rem,18vw,14rem); letter-spacing:-.035em; text-shadow:0 10px 50px #000b; }
+.eyebrow,.num,.tag { color:#ff9b5c; }
+.banner { background:radial-gradient(ellipse at 85% 5%,#ff5b1f2b,transparent 50%),linear-gradient(180deg,#09090a,#050506); padding-block:clamp(6rem,14vh,11rem) 4rem; }
+.banner h1 { font-size:clamp(3.7rem,11vw,8rem); }
+section { padding-block:clamp(5rem,10vw,9rem); }
+.photo,.card .photo,.gal figure { min-height:clamp(280px,36vw,520px); background-position:center; }
+.card,.game,.stat { border-color:#3a2921; background-color:#101012; }
+.card:hover,.game:hover { border-color:var(--orange); box-shadow:0 24px 70px #ff5b1f26; }
+.ticker { background:#ff5b1f; }
+.ticker div { animation-duration:52s; }
+.ticker.outline { display:block; background:#080809; color:#ff8a4c; border-color:#241811; }
+.ticker.outline .sol { color:#fff2e9; }
+.boot { background:radial-gradient(circle at center,#311409 0%,#100a08 38%,#030304 78%); }
+.boot p { font-size:clamp(4rem,15vw,10rem); letter-spacing:.2em; }
+.boot::before { width:min(82vw,720px); border:1px solid #ff743844; box-shadow:0 0 0 42px #ff5b1f0c,0 0 120px #ff5b1f29; }
+.rise { transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1); }
+.banner .wrap h1 { animation:headline-arrive 1.2s cubic-bezier(.16,1,.3,1) both; }
+@keyframes headline-arrive { from{opacity:0;transform:translateY(30px);letter-spacing:.12em;filter:blur(8px)} to{opacity:1;transform:none;filter:none} }
+.video-frame { border-color:#ff743855; box-shadow:0 28px 90px #000c,0 0 50px #ff5b1f12; }
+.btn { box-shadow:0 7px 30px #ff5b1f28; }
+.disclaimer { color:#a79a90; }
+@media(max-width:699px){.hero::after{background:linear-gradient(180deg,#050506c9,#05050650 50%,#050506ef),url("https://img.gurugamer.com/resize/1200x-/2025/05/08/cyberpowerpc-is-powering-indias-first-org-led-espo-f2dc.jpg") center/cover}.hero h1{font-size:clamp(4.5rem,21vw,7rem)}.ticker.outline{display:none}}
+@media(prefers-reduced-motion:reduce){.hero::after{animation:none}.banner .wrap h1{animation:none}}
