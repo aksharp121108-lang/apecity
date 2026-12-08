@@ -23,7 +23,7 @@ Home, Games, Zones, About and Esports each have their own skippable intro, shown
 
 ## Pricing and venue facts
 
-ApeCity pricing shown on the contact page is transcribed from the two rate-reference screenshots supplied for this update: PC from ₹99/hour, PC Happy Hour ₹70/hour (Mon–Thu, 3–7 PM), PS5 offers and controller rates, and racing simulator rates of ₹250/30 minutes or ₹450/60 minutes. Weekend PS5 and private bootcamp-room rates were not shown, so the site labels those as unlisted instead of guessing. The screenshots do not include a publication date or offer-stacking terms; confirm current details with ApeCity.
+ApeCity weekday pricing on the contact page is transcribed from the supplied rate screenshots: PC ₹99–₹100/hour with ₹70 Happy Hour (Mon–Thu, 3–7 PM), PS5 offers and Happy Hour controller rates, and racing simulator rates of ₹250/30 minutes or ₹450/60 minutes. Weekend figures are calculated at 1.5× the corresponding weekday/base rate, as requested; they are clearly labeled as calculations and should be confirmed with ApeCity. The weekday PS5 1+1 promotion is kept separate from the weekend calculation. Private-room pricing is omitted. The screenshots have no publication date or offer-stacking terms.
 
 - [Chug & Chow by Ape City public listing](https://www.zomato.com/mumbai/chug-chow-by-ape-city-sanpada-navi-mumbai)
 - [ApeCity venue overview video](https://www.youtube.com/watch?v=valIy6nTP80)
