@@ -1,1 +1,1 @@
-This folder is reserved for locally owned or licensed ApeCity video files. The current website does not load external video players.
+The homepage has a muted, looping ApeCity arena-tour video with a play/pause control and a local poster image. Trailer embeds on the Games page are separate videos and wait for the visitor to press play. The music control uses Spotify audio only; it never opens a YouTube video. Owner-approved local MP4s can be stored here and referenced with a relative path if the venue supplies them.
