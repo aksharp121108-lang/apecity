@@ -217,3 +217,18 @@ body.theme-light .music-control,body.theme-light .music-mini,body.theme-light .m
 .hero-home .hero-media iframe{opacity:1!important;filter:brightness(1.08) saturate(1.12)!important}
 .hero-home .hero-shade{background:linear-gradient(90deg,#08090bd0 0%,#090a0b8a 31%,#090a0b20 66%,#090a0b08),linear-gradient(0deg,#08090b42,transparent 42%)!important}
 @media(max-width:600px){.music-dock{left:10px!important;right:10px!important;bottom:66px!important;width:calc(100vw - 20px)!important}.music-dock.playing{left:10px!important;right:10px!important;width:calc(100vw - 20px)!important}}
+/* Playback stays in a slim dock; the Spotify picker opens only for track changes. */
+.music-control[hidden]{display:none!important}
+.music-mini{z-index:10005;left:12px;bottom:12px;min-height:38px;width:min(340px,calc(100vw - 24px));max-width:calc(100vw - 24px);padding:5px 9px;background:#111216ed;backdrop-filter:blur(12px)}
+.music-mini .now-playing{max-width:180px}
+.music-mini button{padding:6px 4px}
+.music-dock:not(.open){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.intro-home-footage .intro-backdrop{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;filter:blur(15px) brightness(.47);transform:scale(1.04)}
+.page-intro-home .intro-home-footage .intro-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;filter:brightness(.88) saturate(1.04)}
+.page-intro-games .intro-f1-footage{position:absolute;inset:0;background:#08090b url('images/f1-25.jpg') center/cover no-repeat}
+.page-intro-games .intro-f1-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.68) saturate(1.1)}
+.intro-audio-toggle{position:relative;z-index:4;align-self:center;margin:12px auto 4px;padding:9px 14px;border:1px solid #ffffff55;border-radius:2px;background:#08090bc9;color:#fff;font:700 10px 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.intro-audio-toggle:hover,.intro-audio-toggle[aria-pressed="true"]{border-color:#e28a42;color:#ffba7c}
+@media(max-width:700px){.page-intro-home .intro-home-footage .intro-poster{object-fit:contain;object-position:center;background:transparent}.page-intro-home .intro-core{padding:12svh 4vw 8svh}.page-intro-home .intro-core h2{font-size:clamp(34px,9vw,62px);line-height:.94}.page-intro-home .intro-duo{min-height:40px;margin:10px auto}.page-intro-esports .intro-roster{grid-template-columns:repeat(3,minmax(0,1fr));width:94vw;gap:6px}.page-intro-esports .intro-roster>div{height:clamp(100px,17vh,150px)}.page-intro-games .intro-core{width:94vw}.intro-audio-toggle{font-size:9px}}
+@media(max-width:420px){.music-mini{left:8px;bottom:8px;width:calc(100vw - 16px);max-width:calc(100vw - 16px);gap:7px}.music-mini .now-playing{max-width:125px}.page-intro-home .intro-frame{top:4vh;left:4vw;right:4vw;font-size:7px}.page-intro-esports .intro-roster>div{height:clamp(92px,15vh,126px)}}
+@media(prefers-reduced-motion:reduce){.page-intro-games .intro-f1-video{display:none}.page-intro-games .intro-f1-footage{background-image:url('images/f1-25.jpg')}.intro-home-footage .intro-backdrop{filter:brightness(.5);transform:none}}
