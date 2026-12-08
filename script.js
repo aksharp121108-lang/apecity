@@ -128,13 +128,15 @@
     showZone(button.dataset.floor === 'play' ? 0 : 4);
   });
 
-  // A small Spotify control never opens a video. Track selection collapses the list;
-  // the slim control stays visible for change/stop while playback persists across pages.
+  // Keep Spotify mounted outside swappable page content. The picker stays open until
+  // Spotify confirms playback; page changes leave the player alone, while Close stops it.
   const tracks = [
     { uri:'spotify:track:3B4cjvGlPvyBLNG3AzEgkZ', label:'Don Toliver — E85' },
     { uri:'spotify:track:4HCOHRCSQelz2GPX8iTamO', label:'Justice & Tame Impala — Flower in a Hurricane' },
     { uri:'spotify:track:2dpRGNlaK0mmPhCDBdN3s4', label:'Don Toliver & Doja Cat — Lose My Mind' },
-    { uri:'spotify:track:57GsLpRtEtrzcPGPop20rS', label:'Drake — What Did I Miss?' }
+    { uri:'spotify:track:57GsLpRtEtrzcPGPop20rS', label:'Drake — What Did I Miss?' },
+    { uri:'spotify:track:70cHKK8bHAfJrOGVnfRG9J', label:'ADÉLA — Nicole Kidman', startAt:10 },
+    { uri:'spotify:track:6fACn9e0wdMIWZa9CZJym8', label:'Brent Faiyaz — Full Moon (Fall in Tokyo)', startAt:15 }
   ];
   const musicButton = $('.music-control'), dock = $('.music-dock'), mini = $('.music-mini'), list = $('.music-tracklist'), mount = $('#spotify-player');
   let player, pendingTrack, playing = false, playRequested = false, spotifyApiRequested = false, playbackTimer;
@@ -142,10 +144,10 @@
   const setMusicDrawer = open => { dock?.classList.toggle('open',open); dock?.setAttribute('aria-hidden',String(!open)); musicButton?.setAttribute('aria-expanded',String(open)); };
   const stopMusic = () => { clearTimeout(playbackTimer); player?.pause(); playing=false; playRequested=false; pendingTrack=null; mini?.setAttribute('hidden',''); mini?.classList.remove('playing'); setMusicDrawer(false); if ($('.music-status')) $('.music-status').textContent='Music stopped.'; };
   const ensureSpotify = () => { if(spotifyApiRequested||player)return; spotifyApiRequested=true; const api=document.createElement('script'); api.src='https://open.spotify.com/embed/iframe-api/v1'; api.async=true; api.onerror=()=>{spotifyApiRequested=false;if($('.music-status'))$('.music-status').textContent='Spotify could not load. Close and reopen the music panel to retry.';}; document.head.append(api); };
-  const selectTrack = track => { pendingTrack=track; playRequested=true; playing=false; setMusicDrawer(true); mini?.setAttribute('hidden',''); mini?.classList.remove('playing'); if ($('.now-playing')) $('.now-playing').textContent=track.label; if ($('.music-status')) $('.music-status').textContent=`Starting ${track.label}…`; if (player) { player.loadUri(track.uri); player.resume(); } else ensureSpotify(); clearTimeout(playbackTimer); playbackTimer=setTimeout(()=>{if(playRequested&&pendingTrack===track&&$('.music-status'))$('.music-status').textContent='Spotify has not started yet. Use the player controls above or sign in to Spotify, then try again.';},8000); };
+  const selectTrack = track => { pendingTrack=track; playRequested=true; playing=false; setMusicDrawer(true); mini?.setAttribute('hidden',''); mini?.classList.remove('playing'); if ($('.now-playing')) $('.now-playing').textContent=track.label; if ($('.music-status')) $('.music-status').textContent=`Starting ${track.label}…`; if (player) { player.loadUri(track.uri,false,track.startAt||0); player.resume(); } else ensureSpotify(); clearTimeout(playbackTimer); playbackTimer=setTimeout(()=>{if(playRequested&&pendingTrack===track&&$('.music-status'))$('.music-status').textContent='Spotify has not started yet. Use the player controls above or sign in to Spotify, then try again.';},8000); };
   musicButton?.addEventListener('click', () => { if (playing) setMusicDrawer(false); else { const opening=!dock.classList.contains('open'); setMusicDrawer(opening); if(opening)ensureSpotify(); } });
   $('.music-close')?.addEventListener('click', stopMusic); $('.music-stop')?.addEventListener('click', stopMusic); $('.music-change')?.addEventListener('click', () => setMusicDrawer(true));
-  window.onSpotifyIframeApiReady = api => api.createController(mount, { uri: (pendingTrack || tracks[0]).uri, width: '300', height: '80' }, controller => { player=controller; player.addListener('playback_started',()=>{if(!playRequested)return;clearTimeout(playbackTimer);playRequested=false;playing=true;setMusicDrawer(false);mini?.removeAttribute('hidden');mini?.classList.add('playing');if($('.music-status'))$('.music-status').textContent=`Playing: ${pendingTrack?.label||'selected track'}`;}); player.addListener('ready',()=>{if(playRequested&&pendingTrack){player.loadUri(pendingTrack.uri);player.resume();}}); if (pendingTrack && playRequested) { player.loadUri(pendingTrack.uri); player.resume(); } });
+  window.onSpotifyIframeApiReady = api => api.createController(mount, { uri: (pendingTrack || tracks[0]).uri, width: '300', height: '80' }, controller => { player=controller; player.addListener('playback_started',()=>{if(!playRequested)return;clearTimeout(playbackTimer);playRequested=false;playing=true;setMusicDrawer(false);mini?.removeAttribute('hidden');mini?.classList.add('playing');if($('.music-status'))$('.music-status').textContent=`Playing: ${pendingTrack?.label||'selected track'}`;}); player.addListener('ready',()=>{if(playRequested&&pendingTrack){player.loadUri(pendingTrack.uri,false,pendingTrack.startAt||0);player.resume();}}); if (pendingTrack && playRequested) { player.loadUri(pendingTrack.uri,false,pendingTrack.startAt||0); player.resume(); } });
 
   // Reveal movement only when the user has not asked for reduced motion.
   const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('seen'); revealObserver.unobserve(entry.target); } }), { threshold:.12 }) : null;
@@ -175,7 +177,7 @@
   const navigatePage=async url=>{
     if(pageBusy)return; pageBusy=true; curtain?.classList.add('go');
     try{
-      const response=await fetch(url,{headers:{'X-Requested-With':'ApeCity'} }); if(!response.ok)throw new Error('Page unavailable');
+      const response=await fetch(url,{cache:'no-store',headers:{'X-Requested-With':'ApeCity'} }); if(!response.ok)throw new Error('Page unavailable');
       const markup=await response.text(), parsed=new DOMParser().parseFromString(markup,'text/html');
       const nextMain=$('#main',parsed), nextFooter=$('.footer',parsed), currentMain=$('#main'), currentFooter=$('.footer');
       if(!nextMain||!currentMain)throw new Error('Missing page content');

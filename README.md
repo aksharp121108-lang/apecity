@@ -15,17 +15,16 @@ A static, multi-page student concept for ApeCity in Navi Mumbai. Open `index.htm
 
 ## Media
 
-Put local photos in `images/`. Replace the hero and reel `data-youtube` IDs with videos you have permission to embed. Reels load muted only while visible and are unloaded after scrolling away. `images/watch-crowd-4.webp` is used for the clearer existing watch-party frame. `images/cafe-food.jpg` is the café photo currently available; the public café listing provides menu categories, but no verified dish-specific video source was found, so the café page uses the official general ApeCity venue tour and labels it as such.
+Put local photos in `images/`. Replace the hero and reel `data-youtube` IDs with videos you have permission to embed. Reels load muted only while visible and are unloaded after scrolling away. `images/watch-crowd-2.webp` is used for the close community watch-party crop. `images/cafe-food.jpg` is the café photo currently available; the public café listing provides menu categories, but no verified dish-specific video source was found, so the café page uses the official general ApeCity venue tour and labels it as such.
 
-The music picker uses Spotify's iframe API. Music is started only after a visitor selects a track; the compact dock stays available for changing or stopping playback. The iframe is kept mounted so playback can continue during in-site page transitions. Dark mode is the default; the header switch remembers an optional light-mode choice.
+The music picker uses Spotify's iframe API. It stays visible until playback starts, then collapses to the compact controls. The same player remains mounted during in-site page transitions and stops only when the visitor uses the stop control. ADÉLA's “Nicole Kidman” starts at 10 seconds; Brent Faiyaz's “Full Moon (Fall in Tokyo)” starts at 15 seconds. Dark mode is the default; the header switch remembers an optional light-mode choice.
 
-Home, Games, Zones, About and Esports each have their own short intro overlay, shown once per session per page and skippable at any time. The intros embed official trailers or event footage from YouTube (GTA VI / Rockstar Games, F1 The Movie, Spider-Man: No Way Home, Thor: Ragnarok, and the WCG National Showdown) with muted autoplay and CSS HUD effects. The clips remain hosted by their publishers; the site does not download or rehost them.
+Home, Games, Zones, About and Esports each have their own skippable intro, shown once per session per page. Their sequences last 7.8–9.5 seconds, with reduced-motion visitors getting a shorter, static treatment. The intros embed official trailers or event footage from YouTube (GTA VI / Rockstar Games, F1 The Movie, Spider-Man: No Way Home, Thor: Ragnarok, and the WCG National Showdown) with muted autoplay and CSS HUD effects. The clips remain hosted by their publishers; the site does not download or rehost them.
 
 ## Pricing and venue facts
 
-ApeCity's exact gaming-session rate card was not publicly verifiable when this page was prepared. The homepage calls out PC and console hourly prices only as **nearby market examples**, not ApeCity tariffs. Sources:
+ApeCity pricing shown on the contact page is transcribed from the two rate-reference screenshots supplied for this update: PC from ₹99/hour, PC Happy Hour ₹70/hour (Mon–Thu, 3–7 PM), PS5 offers and controller rates, and racing simulator rates of ₹250/30 minutes or ₹450/60 minutes. Weekend PS5 and private bootcamp-room rates were not shown, so the site labels those as unlisted instead of guessing. The screenshots do not include a publication date or offer-stacking terms; confirm current details with ApeCity.
 
-- [Nearby Mumbai gaming-café rate examples](https://www.gamehood.in/blog/gaming-cafe-prices-mumbai)
 - [Chug & Chow by Ape City public listing](https://www.zomato.com/mumbai/chug-chow-by-ape-city-sanpada-navi-mumbai)
 - [ApeCity venue overview video](https://www.youtube.com/watch?v=valIy6nTP80)
 
