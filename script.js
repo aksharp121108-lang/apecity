@@ -7,17 +7,17 @@
 
   // Each featured page gets one short, skippable intro per browser session.
   const introCopy = {
-    home: ['GTA VI // LEONIDA NIGHTS','APECITY · NAVI MUMBAI','DUO SIGNAL / LIVE','VQRLujxTm3c',20,'Jason and Lucia in Rockstar Games GTA VI Trailer 2'],
+    home: ['WELCOME TO LEONIDA // APECITY','GTA VI · JASON & LUCIA','DUO SIGNAL / LIVE','VQRLujxTm3c',20,'Jason and Lucia in Rockstar Games GTA VI Trailer 2'],
     games: ['FORMULA 1 // LIGHTS OUT','APECITY ESPORTS · SIM RACING','PIT WALL / TELEMETRY','CT2_P2DZBR0',8,'Brad Pitt in the official F1 The Movie trailer'],
     zones: ['CITY SWING // ZONE SELECT','APECITY · NAVI MUMBAI','WEBLINE / TRAJECTORY','JfVOs4VSpmA',36,'Tom Holland and Zendaya in the official Spider-Man No Way Home trailer'],
     about: ['THUNDER // THE ARENA','APECITY · NAVI MUMBAI','STORM SYSTEM / ONLINE','ue80QwXMRHg',16,'Chris Hemsworth in the official Thor Ragnarok trailer'],
     esports: ['ESPORTS // HALL OF LEGENDS','INDIA · COMMUNITY · COMPETITION','ROSTER SIGNAL / LOCKED','qZruJ54N0JY',0,'Indian esports players at the WCG National Showdown']
   };
-  const introTimes = {home:3200,games:3500,zones:3200,about:3200,esports:3600};
+  const introTimes = {home:8500,games:8200,zones:7800,about:7800,esports:9500};
   const runPageIntro = page => {
     const copy=introCopy[page]; if(!copy)return;
     // Version the session key so the refreshed intro is shown after this release.
-    const key=`apecity-intro-v2-${page}`; document.querySelector('.intro')?.remove();
+    const key=`apecity-intro-v3-${page}`; document.querySelector('.intro')?.remove();
     if(readStore(sessionStorage,key))return;
     writeStore(sessionStorage,key,'1');
     const overlay=document.createElement('div'); overlay.className=`intro page-intro page-intro-${page}`; overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-label',`${page} page intro`);
@@ -28,10 +28,11 @@
     const duo=page==='home'?'<div class="intro-duo"><i>JASON</i><b>&</b><i>LUCIA</i></div>':'';
     const clipId=copy[3],startAt=copy[4],clipTitle=copy[5];
     const footage=`<div class="intro-footage"><img class="intro-poster" src="https://i.ytimg.com/vi/${clipId}/maxresdefault.jpg" alt="" aria-hidden="true"><iframe title="${clipTitle}" src="https://www.youtube-nocookie.com/embed/${clipId}?autoplay=1&amp;mute=1&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;start=${startAt}&amp;loop=1&amp;playlist=${clipId}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
-    overlay.innerHTML=`${footage}<div class="intro-atmosphere"></div>${electric}${web}<div class="intro-frame"><span>${copy[2]}</span><span>01 — 05</span></div><div class="intro-core"><p class="intro-kicker">${copy[1]}</p><h2>${copy[0]}</h2>${duo}${names}${lights}<div class="intro-progress"><i></i></div><small class="intro-status">APECITY OS · ${copy[2]}</small></div><button class="intro-skip" type="button">Skip intro <span>↗</span></button>`;
-    document.body.append(overlay); const poster=overlay.querySelector('.intro-poster'); if(poster)poster.onerror=()=>{poster.onerror=null;poster.src=`https://i.ytimg.com/vi/${clipId}/hqdefault.jpg`;}; const duration=introTimes[page]||3200, started=performance.now(); let raf=0, closed=false;
+    const countdown=page==='home'?'<div class="intro-countdown"><span>LEONIDA SIGNAL / LOCK-ON</span><b>00D : 00H : 00M : 09S</b></div>':'';
+    overlay.innerHTML=`${footage}<div class="intro-atmosphere"></div>${electric}${web}<div class="intro-frame"><span>${copy[2]}</span><span>APECITY // ${page.toUpperCase()}</span></div><div class="intro-core"><p class="intro-kicker">${copy[1]}</p><h2>${copy[0]}</h2>${duo}${names}${lights}${countdown}<div class="intro-progress"><i></i></div><small class="intro-status">APECITY OS · ${copy[2]}</small></div><button class="intro-skip" type="button">Skip intro <span>↗</span></button>`;
+    document.body.append(overlay); const poster=overlay.querySelector('.intro-poster'); if(poster)poster.onerror=()=>{poster.onerror=null;poster.src=`https://i.ytimg.com/vi/${clipId}/hqdefault.jpg`;}; const duration=reduceMotion?2200:(introTimes[page]||7800), started=performance.now(); let raf=0, closed=false;
     const finish=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);overlay.classList.add('intro-out');setTimeout(()=>overlay.remove(),720);};
-    const tick=now=>{if(closed)return;overlay.style.setProperty('--boot-progress',`${Math.min(100,(now-started)/duration*100)}%`);if(now-started>=duration)finish();else raf=requestAnimationFrame(tick);};
+    const tick=now=>{if(closed)return;const elapsed=now-started,remaining=Math.max(0,duration-elapsed);overlay.style.setProperty('--boot-progress',`${Math.min(100,elapsed/duration*100)}%`);const clock=$('.intro-countdown b',overlay);if(clock){const total=Math.ceil(remaining/1000),days=Math.floor(total/86400),hours=Math.floor(total/3600)%24,minutes=Math.floor(total/60)%60,seconds=total%60;clock.textContent=`${String(days).padStart(2,'0')}D : ${String(hours).padStart(2,'0')}H : ${String(minutes).padStart(2,'0')}M : ${String(seconds).padStart(2,'0')}S`;}if(elapsed>=duration)finish();else raf=requestAnimationFrame(tick);};
     overlay.querySelector('.intro-skip')?.addEventListener('click',finish,{once:true});raf=requestAnimationFrame(tick);
   };
   runPageIntro(document.body.dataset.page||'home');
@@ -110,14 +111,14 @@
     ['THE NEST','Your squad.<br>Your corner.','Private console pods offer a more contained setting for small-group sessions. Check which pods are available and how sessions are priced.','images/console-lounge.jpg','Private','62%'],
     ['SIM RACING','Take the<br>inside line.','A dedicated racing setup gives the group a change of pace. Ask which simulator is currently running and what a turn costs.','images/f1-25.jpg','Rig','56%'],
     ['PLAYSTATION','Pass the<br>controller.','Console play suits head-to-head sports, co-op campaigns and casual rounds between PC sessions. Confirm the current game selection.','images/console-lounge.jpg','9*','74%'],
-    ['WATCH PARTY','One room.<br>One final.','ApeCity hosts community viewing around major esports moments. Follow official channels for the next announced screening.','images/watch-crowd-1.webp','Events','71%'],
+    ['WATCH PARTY','One room.<br>One final.','ApeCity hosts community viewing around major esports moments. Follow official channels for the next announced screening.','images/watch-crowd-2.webp','Events','71%'],
     ['CHUG & CHOW','Reset.<br>Refuel.','The in-house café brings snacks, meals and drinks into the same visit. Menu items and current prices can change.','images/cafe-food.jpg','Café','68%']
   ];
   let zoneIndex = 0;
   const showZone = index => {
     zoneIndex = (index + zones.length) % zones.length; const [label,title,copy,image,spec,fill] = zones[zoneIndex];
     const img = $('.floor-photo img'), n = $('.floor-number'), tag = $('.floor-tag'), h = $('.floor-title'), p = $('.floor-copy'), vals = $$('.spec-row b'), bars = $$('.spec-row u');
-    if (img) { img.classList.add('image-shift'); setTimeout(() => { img.src = image; img.alt = `${label} at ApeCity`; img.classList.remove('image-shift'); }, 140); }
+    if (img) { img.classList.add('image-shift'); setTimeout(() => { img.src = image; img.alt = `${label} at ApeCity`; img.style.objectPosition = label === 'WATCH PARTY' ? 'center 64%' : ''; img.classList.remove('image-shift'); }, 140); }
     if (n) n.textContent = String(zoneIndex + 1).padStart(2,'0'); if (tag) tag.textContent = `${String(zoneIndex + 1).padStart(2,'0')} / ${label}`; if (h) h.innerHTML = title; if (p) p.textContent = copy; if (vals[0]) vals[0].textContent = spec; if (vals[1]) vals[1].textContent = zoneIndex < 2 ? 'Ask' : zoneIndex === 4 ? 'Check' : '10—03'; if (bars[0]) bars[0].style.setProperty('--fill', fill); if (bars[1]) bars[1].style.setProperty('--fill', `${Math.max(35, parseInt(fill) - 10)}%`);
     $$('.floor-dot').forEach((d,i) => d.classList.toggle('active', i === zoneIndex));
   };
@@ -136,17 +137,15 @@
     { uri:'spotify:track:57GsLpRtEtrzcPGPop20rS', label:'Drake — What Did I Miss?' }
   ];
   const musicButton = $('.music-control'), dock = $('.music-dock'), mini = $('.music-mini'), list = $('.music-tracklist'), mount = $('#spotify-player');
-  if(mount) document.body.append(mount);
-  let player, pendingTrack, playing = false, spotifyApiRequested = false;
+  let player, pendingTrack, playing = false, playRequested = false, spotifyApiRequested = false, playbackTimer;
   if (list) tracks.forEach((track,index) => { const b = document.createElement('button'); b.type='button'; b.innerHTML=`<span>0${index+1}</span>${track.label}<i>PLAY ↗</i>`; b.addEventListener('click', () => selectTrack(track)); list.append(b); });
   const setMusicDrawer = open => { dock?.classList.toggle('open',open); dock?.setAttribute('aria-hidden',String(!open)); musicButton?.setAttribute('aria-expanded',String(open)); };
-  const stopMusic = () => { player?.pause(); playing=false; mini?.setAttribute('hidden',''); mini?.classList.remove('playing'); setMusicDrawer(false); if ($('.music-status')) $('.music-status').textContent='Music stopped.'; };
-  const ensureSpotify = () => { if(spotifyApiRequested||player)return; spotifyApiRequested=true; const api=document.createElement('script'); api.src='https://open.spotify.com/embed/iframe-api/v1'; api.async=true; document.head.append(api); };
-  const selectTrack = track => { pendingTrack=track; playing=true; setMusicDrawer(false); mini?.removeAttribute('hidden'); mini?.classList.add('playing'); if ($('.now-playing')) $('.now-playing').textContent=track.label; if ($('.music-status')) $('.music-status').textContent=`Selected: ${track.label}`; if (player) { player.loadUri(track.uri); player.resume(); } else ensureSpotify(); };
+  const stopMusic = () => { clearTimeout(playbackTimer); player?.pause(); playing=false; playRequested=false; pendingTrack=null; mini?.setAttribute('hidden',''); mini?.classList.remove('playing'); setMusicDrawer(false); if ($('.music-status')) $('.music-status').textContent='Music stopped.'; };
+  const ensureSpotify = () => { if(spotifyApiRequested||player)return; spotifyApiRequested=true; const api=document.createElement('script'); api.src='https://open.spotify.com/embed/iframe-api/v1'; api.async=true; api.onerror=()=>{spotifyApiRequested=false;if($('.music-status'))$('.music-status').textContent='Spotify could not load. Close and reopen the music panel to retry.';}; document.head.append(api); };
+  const selectTrack = track => { pendingTrack=track; playRequested=true; playing=false; setMusicDrawer(true); mini?.setAttribute('hidden',''); mini?.classList.remove('playing'); if ($('.now-playing')) $('.now-playing').textContent=track.label; if ($('.music-status')) $('.music-status').textContent=`Starting ${track.label}…`; if (player) { player.loadUri(track.uri); player.resume(); } else ensureSpotify(); clearTimeout(playbackTimer); playbackTimer=setTimeout(()=>{if(playRequested&&pendingTrack===track&&$('.music-status'))$('.music-status').textContent='Spotify has not started yet. Use the player controls above or sign in to Spotify, then try again.';},8000); };
   musicButton?.addEventListener('click', () => { if (playing) setMusicDrawer(false); else { const opening=!dock.classList.contains('open'); setMusicDrawer(opening); if(opening)ensureSpotify(); } });
   $('.music-close')?.addEventListener('click', stopMusic); $('.music-stop')?.addEventListener('click', stopMusic); $('.music-change')?.addEventListener('click', () => setMusicDrawer(true));
-  window.onSpotifyIframeApiReady = api => api.createController(mount, { uri: (pendingTrack || tracks[0]).uri, width: '300', height: '80' }, controller => { player=controller; if (pendingTrack && playing) { player.loadUri(pendingTrack.uri); player.resume(); } });
-  ensureSpotify();
+  window.onSpotifyIframeApiReady = api => api.createController(mount, { uri: (pendingTrack || tracks[0]).uri, width: '300', height: '80' }, controller => { player=controller; player.addListener('playback_started',()=>{if(!playRequested)return;clearTimeout(playbackTimer);playRequested=false;playing=true;setMusicDrawer(false);mini?.removeAttribute('hidden');mini?.classList.add('playing');if($('.music-status'))$('.music-status').textContent=`Playing: ${pendingTrack?.label||'selected track'}`;}); player.addListener('ready',()=>{if(playRequested&&pendingTrack){player.loadUri(pendingTrack.uri);player.resume();}}); if (pendingTrack && playRequested) { player.loadUri(pendingTrack.uri); player.resume(); } });
 
   // Reveal movement only when the user has not asked for reduced motion.
   const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('seen'); revealObserver.unobserve(entry.target); } }), { threshold:.12 }) : null;

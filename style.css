@@ -87,3 +87,33 @@ body.theme-light .universe-shell{background:#101114!important}body.theme-light .
 body.theme-light .music-control,body.theme-light .music-mini,body.theme-light .music-dock{background:#fffdfa;color:#161719;border-color:#aaa}body.theme-light .music-mini button,body.theme-light .music-dock h2,body.theme-light .music-tracklist button{color:#252525}body.theme-light .music-tracklist button{border-color:#0002}
 @media(prefers-reduced-motion:reduce){.intro-footage iframe{display:none}}
 .intro-footage iframe{left:50%;top:50%;right:auto;bottom:auto;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%) scale(1.04)}
+
+
+/* Longer, legible intro beats and a proper viewport-local Spotify player. */
+.page-intro-home .intro-core h2{max-width:96vw;margin-inline:auto;font-size:clamp(34px,7.4vw,92px);animation:leonidaMask 1.7s .4s both;text-shadow:0 0 32px #ed775d66,0 8px 52px #08090bcc}
+.page-intro-home.intro-out{clip-path:circle(0% at 50% 50%);opacity:0;transition:clip-path 1s cubic-bezier(.22,1,.36,1),opacity .85s ease}
+.intro-countdown{display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(390px,88vw);margin:24px auto 4px;padding:12px 14px;border:1px solid #ffffff4a;background:#0506097a;color:#eee;font:600 9px 'DM Sans',sans-serif;letter-spacing:.12em}
+.intro-countdown b{color:#ffbd92;font:700 11px 'DM Sans',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.page-intro .intro-core h2{animation-duration:1.45s}
+.page-intro-esports .intro-roster b{animation-duration:1.55s!important}
+.page-intro-esports .intro-roster b:nth-child(1),.page-intro-esports .intro-roster b:nth-child(2){animation-duration:2s!important}
+.page-intro-esports .intro-roster b:nth-child(1){animation-delay:.55s!important}
+.page-intro-esports .intro-roster b:nth-child(2){animation-delay:.95s!important}
+.page-intro-esports .intro-roster b:nth-child(3){animation-delay:1.4s!important}
+.page-intro-esports .intro-roster b:nth-child(4){animation-delay:1.8s!important}
+.page-intro-games .start-gantry i:nth-child(1){animation-delay:.55s}
+.page-intro-games .start-gantry i:nth-child(2){animation-delay:1s}
+.page-intro-games .start-gantry i:nth-child(3){animation-delay:1.45s}
+.page-intro-games .start-gantry i:nth-child(4){animation-delay:1.9s}
+.page-intro-games .start-gantry i:nth-child(5){animation-delay:2.35s}
+.page-intro-games .lights-call{animation-delay:3s;animation-duration:.85s}
+.page-intro-zones .intro-web path{animation-duration:3.1s}
+.page-intro-zones .intro-swing-silhouette{animation-duration:3.7s}
+.page-intro-about .storm-bolt{animation-duration:5.4s}
+.page-intro-about .shock-ring{animation-duration:2.1s}
+@keyframes leonidaMask{0%{clip-path:inset(0 100% 0 0);opacity:0;letter-spacing:.18em;transform:translateY(20px)}100%{clip-path:inset(0 0 0 0);opacity:1;letter-spacing:.025em;transform:translateY(0)}}
+.music-dock #spotify-player{position:relative!important;inset:auto!important;width:100%!important;height:80px!important;overflow:visible!important;opacity:1!important;pointer-events:auto!important;z-index:1!important;margin-top:12px}
+.music-dock #spotify-player iframe{position:relative!important;inset:auto!important;width:100%!important;height:80px!important;border:0!important;opacity:1!important;pointer-events:auto!important}
+@media(max-width:520px){.intro-countdown{gap:8px;padding:10px 8px;font-size:8px}.intro-countdown b{font-size:9px}.intro-roster{gap:7px}.music-dock{max-height:78vh}}
+@media(prefers-reduced-motion:reduce){.page-intro-home.intro-out{transition:none!important}}
+.floor-photo img{filter:contrast(1.06) saturate(1.03);image-rendering:auto}
