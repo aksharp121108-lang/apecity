@@ -7,6 +7,7 @@ const boot = document.querySelector(".boot");
 const bootSkip = document.querySelector(".boot-skip");
 if (boot && bootSkip) {
   bootSkip.addEventListener("click", () => boot.classList.add("is-done"));
+  if (calm) boot.classList.add("is-done");
 }
 
 // mobile menu

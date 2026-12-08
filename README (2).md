@@ -13,4 +13,4 @@ Videos go in `videos/`: hero.mp4 (muted loop behind the home title) and tour.mp4
 Exact address, opening hours, prices and the installed game list, so they are not on the site.
 
 ## Publishing
-Upload everything to a GitHub repo called apecity-website, then Settings > Pages > Deploy from branch main. Keep the folder structure unchanged so the relative links, fallback gradients and optional media slots continue to work.
+The live project is published at https://aksharp121108-lang.github.io/apecity/. Upload the contents of this folder to the existing `apecity` repository, then use Settings > Pages > Deploy from branch main. Keep the folder structure unchanged so relative links, fallback gradients and optional media slots continue to work.

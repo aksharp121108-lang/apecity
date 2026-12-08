@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aksharp121108-lang.github.io/apecity-website/sitemap.xml
+Sitemap: https://aksharp121108-lang.github.io/apecity/sitemap.xml
