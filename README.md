@@ -1,39 +1,33 @@
-# ApeCity — arena website concept
+# ApeCity website
 
-A dark, orange-accented, informational multi-page website concept for ApeCity in Sanpada. It is built with static HTML, CSS and a small vanilla JavaScript file. There is no build step, booking flow or slot reservation. All local links and media use relative paths for GitHub Pages.
+A static, multi-page student concept for ApeCity in Navi Mumbai. Open `index.html` locally, or publish the folder contents to GitHub Pages. It uses semantic HTML, CSS, and vanilla JavaScript; there is no build step.
 
 ## Pages
 
-- `index.html` — cinematic hero, arena overview, games, community, venue tour and café.
-- `about.html` — venue, Orangutan context, reported equipment, community events and review listing.
-- `zones.html` — interactive guide to PC, console, sim racing, watch parties and the café.
-- `games.html` — publisher artwork, game descriptions and opt-in trailer embeds.
-- `cafe.html` — Chug & Chow overview, menu categories and clearly labelled indicative pricing.
-- `gallery.html` — venue/event photography with keyboard-accessible image lightbox.
-- `contact.html` — location, hours, map, contact links and current-rate guidance. It does not book or reserve a slot.
+- `index.html` — cinematic home, game showcase, zone selector, price context, venue footage, café feature and location.
+- `zones.html` — arena areas and visitor guide.
+- `games.html` — game titles and muted on-scroll trailer previews.
+- `cafe.html` — Chug & Chow menu categories and the available café photo.
+- `gallery.html` — venue and community images.
+- `about.html` — ApeCity and Orangutan context.
+- `contact.html` — address, directions, hours and public contact links. No booking or reservation flow.
 
-## Local media
+## Media
 
-The `images/` folder contains bundled, locally referenced photos and game artwork. These are used as actual `<img>` elements so the cards do not collapse into empty color blocks if a background image fails. A few images are from ApeCity's public coverage; game artwork belongs to the game publishers. Photo credits and original links are below.
+Put local photos in `images/`. Replace the hero and reel `data-youtube` IDs with videos you have permission to embed. Reels load muted only while visible and are unloaded after scrolling away. `images/cafe-food.jpg` is the café photo currently available; the public café listing provides menu categories, but no verified dish-specific video source was found, so the café page uses the official general ApeCity venue tour and labels it as such.
 
-The home hero uses the official ApeCity venue tour in a muted, looping YouTube embed. It starts muted and has a play/pause control. If a venue-owned video is available, replace that embed with a locally licensed clip and keep the existing `images/pc-arena.jpg` image as the poster fallback. Put local `.mp4` files under `videos/` and reference them with a path such as `videos/arena-loop.mp4`.
+The music picker uses Spotify's iframe API. Music is started only after a visitor selects a track; the compact dock stays available for changing or stopping playback. The iframe is kept mounted so playback can continue during in-site page transitions.
 
-Music is opt-in. The floating button opens a Spotify audio embed with two selectable Justice and Tame Impala tracks. It does not open YouTube. Spotify playback needs an internet connection and may ask the visitor to sign in, depending on region/account.
+## Pricing and venue facts
 
-## Sources and credits
+ApeCity's exact gaming-session rate card was not publicly verifiable when this page was prepared. The homepage calls out PC and console hourly prices only as **nearby market examples**, not ApeCity tariffs. Sources:
 
-- ApeCity official website and venue details: <https://apecity.gg/>.
-- Official ApeCity arena tour by Orangutan TV: <https://www.youtube.com/watch?v=valIy6nTP80>.
-- PC arena photograph: GuruGamer launch coverage, <https://gurugamer.com/esports/cyberpowerpc-powers-indias-first-org-led-esports-arena-with-high-performance-gaming-pcs-24583>.
-- Orange PC floor and console lounge photographs: public ApeCity venue posts on LinkedIn, <https://www.linkedin.com/posts/jaishah7_apecity-orangutan-esports-activity-7334161621612687360-LDoQ>.
-- ApeCity sign photograph: India Today Gaming, <https://www.indiatodaygaming.com/news/story/untitled-design-79180425033124>.
-- Watch-party crowd photos: Orangutan community event recap, <https://community.iqoo.com/in/thread/166787>.
-- Café food photograph and indicative menu/spend reference: Chug & Chow's third-party listing, <https://www.zomato.com/mumbai/chug-chow-by-ape-city-sanpada-navi-mumbai>.
-- Public address, hours and review snapshot: LyfSkills directory listing, <https://discover.lyfskills.com/play/listing/2310>.
-- Game images and videos are publisher/channel promotional materials; each title remains the property of its owner.
+- [Nearby Mumbai gaming-café rate examples](https://www.gamehood.in/blog/gaming-cafe-prices-mumbai)
+- [Chug & Chow by Ape City public listing](https://www.zomato.com/mumbai/chug-chow-by-ape-city-sanpada-navi-mumbai)
+- [ApeCity venue overview video](https://www.youtube.com/watch?v=valIy6nTP80)
 
-Regular gaming prices were not verified in a current public rate card, so the site directs visitors to check with ApeCity. Third-party ratings, menus, hours and estimates can change.
+Venue equipment, prices, menu, hours and contact details can change. Confirm with ApeCity before visiting. The published visitor-facing location is presented as Navi Mumbai; the full postal/locality wording may still appear in third-party links.
 
-## Publish on GitHub Pages
+## Attribution
 
-Upload the contents of this folder to the existing `apecity` repository, keeping the HTML files, `style.css`, `script.js`, `images/` and `videos/` paths together. GitHub Pages can then serve the static files without a build step.
+Game titles, character names, screenshots and trailers belong to their respective publishers. This independent student project is not affiliated with those publishers or an official ApeCity booking service.

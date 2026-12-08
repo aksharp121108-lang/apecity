@@ -1,222 +1,157 @@
 (() => {
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // If only the HTML/CSS/JS files were uploaded, pull missing pictures from their public source.
-  // Keeping images/ in the repo is still preferred: local copies load faster and do not rely on hotlinking.
-  const imageFallbacks = {
-    'apecity-orangutan-logo.jpg': 'https://akm-img-a-in.tosshub.com/sites/itgaming/resources/202504/untitled-design-79180425033124.jpeg?size=1200%3A675',
-    'brand-sign.jpg': 'https://akm-img-a-in.tosshub.com/sites/itgaming/resources/202504/untitled-design-79180425033124.jpeg?size=1200%3A675',
-    'orangutan-logo.png': 'https://orangutan.gg/frontend/images/logo.png',
-    'pc-arena.jpg': 'https://img.gurugamer.com/resize/1200x-/2025/05/08/cyberpowerpc-is-powering-indias-first-org-led-espo-f2dc.jpg',
-    'pc-event.jpg': 'https://media.assettype.com/outlook-respawn/2025-08-21/llzu7tsp/Gamers-playing-on-the-high-performance-systems-of-CyberPowerPC-India-at-ApeCity.JPG',
-    'arena-orange.jpg': 'https://media.licdn.com/dms/image/sync/v2/D4D27AQGynRgHxwj-rA/articleshare-shrink_800/B4DZbFIE.RHEAI-/0/1747063951543?e=2147483647&t=v80zqz1YmraNSavJ9H0daCF2OIFhcs_Kl10R8w7U80w&v=beta',
-    'console-lounge.jpg': 'https://media.licdn.com/dms/image/v2/D4D22AQHuZtKi4W8vTQ/feedshare-shrink_800/B4DZcgtHYxHMAg-/0/1748600390001?e=2147483647&t=4KaVVyk1PE0UcmK7qj9g1U3iZDA5oGjMuNGi_48GU0I&v=beta',
-    'cafe-food.jpg': 'https://b.zmtcdn.com/data/pictures/chains/5/22028655/59b1ac9633529d511aa0f168f2610747.jpg',
-    'watch-crowd-1.webp': 'https://in-exstatic-vivofs.vivo.com/bCy1HLzT9bUXp6Mb/IN-IQOO/threadResource/20260815/4da7b750eb9846adb33ce30825298d1c_w720_h1280.jpg_q1.webp',
-    'watch-crowd-2.webp': 'https://in-exstatic-vivofs.vivo.com/bCy1HLzT9bUXp6Mb/IN-IQOO/threadResource/20260815/4da7b750eb9846adb33ce30825298d1c_w720_h1280.jpg_q1.webp',
-    'watch-crowd-3.webp': 'https://in-exstatic-vivofs.vivo.com/bCy1HLzT9bUXp6Mb/IN-IQOO/threadResource/20260815/4da7b750eb9846adb33ce30825298d1c_w720_h1280.jpg_q1.webp',
-    'watch-crowd-4.webp': 'https://in-exstatic-vivofs.vivo.com/bCy1HLzT9bUXp6Mb/IN-IQOO/threadResource/20260815/4da7b750eb9846adb33ce30825298d1c_w720_h1280.jpg_q1.webp',
-    'watch-crowd-5.webp': 'https://in-exstatic-vivofs.vivo.com/bCy1HLzT9bUXp6Mb/IN-IQOO/threadResource/20260815/4da7b750eb9846adb33ce30825298d1c_w720_h1280.jpg_q1.webp',
-    'watch-crowd-6.webp': 'https://in-exstatic-vivofs.vivo.com/bCy1HLzT9bUXp6Mb/IN-IQOO/threadResource/20260815/4da7b750eb9846adb33ce30825298d1c_w720_h1280.jpg_q1.webp',
-    'gta-vi.jpg': 'https://img.youtube.com/vi/icy-lhqJhMQ/maxresdefault.jpg',
-    'fortnite.jpg': 'https://img.youtube.com/vi/pPCOSEjlSkg/maxresdefault.jpg',
-    'fc27.jpg': 'https://img.youtube.com/vi/MOclJJ7IpSY/maxresdefault.jpg',
-    'codm-fallout.jpg': 'https://img.youtube.com/vi/HJb6-IPyCrY/maxresdefault.jpg',
-    'valorant-cinematic.jpg': 'https://img.youtube.com/vi/F5qEtdVtsvo/maxresdefault.jpg',
-    'wukong.jpg': 'https://img.youtube.com/vi/bzyMLoSwYvk/maxresdefault.jpg',
-    'f1-25.jpg': 'https://img.youtube.com/vi/smwFJlL9wCU/maxresdefault.jpg'
-  };
-  function repairImages(root = document) {
-    $$('img', root).forEach(img => {
-      const filename = (img.getAttribute('src') || '').split('/').pop().split('?')[0];
-      const fallback = imageFallbacks[filename];
-      if (!fallback || img.dataset.fallbackBound) return;
-      img.dataset.fallbackBound = 'true';
-      img.addEventListener('error', () => {
-        if (img.dataset.fallbackUsed) return;
-        img.dataset.fallbackUsed = 'true'; img.src = fallback;
-      });
-      if (img.complete && img.naturalWidth === 0) img.src = fallback;
-    });
-  }
-
-  const progress = $('.progress');
-  const updateProgress = () => {
-    if (!progress) return;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
-  };
-  addEventListener('scroll', updateProgress, { passive: true });
-
-  const pageCopy = {
-    home: ['APECITY', 'SANPADA · NAVI MUMBAI'], about: ['THE ARENA', 'ABOUT APECITY'],
-    zones: ['CHOOSE YOUR ZONE', 'THE APECITY FLOOR'], games: ['SELECT GAME', 'YOUR NEXT MATCH STARTS HERE'],
-    cafe: ['CHUG & CHOW', 'THE CAFÉ AT APECITY'], gallery: ['IN THE ARENA', 'APECITY PHOTO FILES'], visit: ['FIND APECITY', 'SECTOR 17 · SANPADA']
-  };
-  function setIntro(page, firstVisit = false) {
-    const intro = $('.intro'); if (!intro) return;
-    const [title, sub] = pageCopy[page] || pageCopy.home;
-    const titleNode = $('.intro-mark', intro), subNode = $('small', intro);
-    if (titleNode) titleNode.innerHTML = title.replace(/(APECITY|ARENA|ZONE|GAME|CHUG|CHOW|SANPADA|VISIT|FILES)/g, '<span>$1</span>');
-    if (subNode) subNode.textContent = sub;
-    if (!firstVisit || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      intro.classList.remove('done'); setTimeout(() => intro.classList.add('done'), reduceMotion ? 0 : 540); return;
-    }
-    const key = `apecity-intro-${page}`; let seen = false;
-    try { seen = sessionStorage.getItem(key) === 'seen'; } catch (_) {}
-    if (seen) intro.classList.add('done');
+  // Keep the first boot cinematic, then let returning visitors straight into the site.
+  const intro = $('.intro');
+  if (intro) {
+    const skip = $('.intro-skip', intro), counter = $('.boot-count', intro);
+    const firstVisit = !sessionStorage.getItem('apecity-booted');
+    let start = performance.now(), raf;
+    const finish = () => { cancelAnimationFrame(raf); intro.classList.add('intro-out'); sessionStorage.setItem('apecity-booted', '1'); setTimeout(() => intro.remove(), 850); };
+    if (!firstVisit || reduceMotion) finish();
     else {
-      intro.classList.remove('done');
-      const finish = () => { intro.classList.add('done'); try { sessionStorage.setItem(key, 'seen'); } catch (_) {} };
-      $('.intro-skip', intro)?.addEventListener('click', finish, { once: true }); setTimeout(finish, 1300);
+      const tick = now => { const progress = Math.min(100, Math.round((now - start) / 30)); if (counter) counter.textContent = `${String(progress).padStart(2, '0')}%`; if (progress < 100) raf = requestAnimationFrame(tick); else finish(); };
+      raf = requestAnimationFrame(tick); skip?.addEventListener('click', finish, { once: true });
     }
   }
 
-  const header = $('.site-head'), nav = $('.nav'), menuButton = $('.menu-btn'), logoButton = $('.logo-menu-toggle');
-  function toggleMenu(force) {
-    if (!nav) return;
-    const open = force ?? !nav.classList.contains('open');
-    nav.classList.toggle('open', open); header?.classList.toggle('menu-open', open);
-    menuButton?.setAttribute('aria-expanded', String(open)); logoButton?.setAttribute('aria-expanded', String(open));
-    if (menuButton) menuButton.textContent = open ? 'Close' : 'Menu';
-    logoButton?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  menuButton?.addEventListener('click', () => toggleMenu());
-  logoButton?.addEventListener('click', () => toggleMenu());
-  $$('.nav a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
-  document.addEventListener('click', event => {
-    if (nav?.classList.contains('open') && !event.target.closest('.site-head')) toggleMenu(false);
-  });
+  // The ApeCity logo is also the menu button, including on touch screens.
+  const header = $('.site-head'), nav = $('.nav');
+  const setMenu = open => { header?.classList.toggle('menu-open', open); $$('.logo-menu-toggle,.menu-btn').forEach(b => b.setAttribute('aria-expanded', String(open))); };
+  $$('.logo-menu-toggle,.menu-btn').forEach(b => b.addEventListener('click', () => setMenu(!header?.classList.contains('menu-open'))));
+  $$('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', e => { if (header?.classList.contains('menu-open') && !e.target.closest('.site-head')) setMenu(false); });
 
-  let player, wantsMusic = false;
-  const musicButton = $('.music-control'), dock = $('.music-dock'), playerMount = $('#spotify-player');
-  const tracks = [
-    { uri: 'spotify:track:2NliF6CtlWolNA0Jzkw4ba', label: 'Travis Scott — RHYNO (GTA VI)' },
-    { uri: 'spotify:track:4HCOHRCSQelz2GPX8iTamO', label: 'Justice & Tame Impala — Flower in a Hurricane' },
-    { uri: 'spotify:track:2dpRGNlaK0mmPhCDBdN3s4', label: 'Don Toliver & Doja Cat — Lose My Mind (F1)' },
-    { uri: 'spotify:track:57GsLpRtEtrzcPGPop20rS', label: 'Drake — What Did I Miss?' }
+  // Autoplay game/venue reels only while in view. They are always muted; music is separate.
+  const reelObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => {
+    const reel = entry.target, id = reel.dataset.youtube; if (!id) return;
+    if (entry.isIntersecting && !reel.querySelector('iframe')) {
+      const frame = document.createElement('iframe');
+      frame.title = reel.dataset.label || 'Muted gaming footage'; frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin'; frame.loading = 'eager';
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&playsinline=1&controls=0&loop=1&playlist=${encodeURIComponent(id)}&start=${Number(reel.dataset.start || 0)}&rel=0`;
+      reel.replaceChildren(frame); reel.classList.add('is-playing');
+    } else if (!entry.isIntersecting) {
+      const frame = reel.querySelector('iframe'); if (frame) { frame.src = 'about:blank'; frame.remove(); reel.classList.remove('is-playing'); }
+      const poster = document.createElement('img'); poster.src = reel.dataset.poster || reel.dataset.fallback || ''; poster.alt = reel.dataset.label || 'Video preview'; poster.loading = 'lazy'; if (poster.src && !reel.querySelector('img')) reel.prepend(poster);
+    }
+  }), { rootMargin: '150px 0px', threshold: .15 }) : null;
+  $$('[data-youtube]').forEach(reel => { const poster = $('img', reel); if (poster) reel.dataset.poster = poster.getAttribute('src'); reelObserver?.observe(reel); });
+  $$('[data-video-toggle]').forEach(button => button.addEventListener('click', () => {
+    const frame = $('.hero-media iframe'); if (!frame) return;
+    const pause = button.getAttribute('aria-pressed') === 'true';
+    frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: pause ? 'pauseVideo' : 'playVideo', args: [] }), '*');
+    button.setAttribute('aria-pressed', String(!pause)); button.textContent = pause ? 'Play arena video' : 'Pause arena video';
+  }));
+
+  // Universe card: one featured world at a time, with restrained automatic rotation.
+  const universe = $('.universe-shell');
+  const worlds = {
+    gta: { name: 'GTA VI', image: 'images/gta-vi.jpg', alt: 'Grand Theft Auto VI official trailer artwork', title: 'Two lives.<br>One long night.', copy: 'A sun-faded coast, neon after dark and a story built around Jason and Lucia. Take a look at the official trailer, then jump back into the real-world arena.', link: 'https://www.youtube.com/watch?v=VQRLujxTm3c', label: 'Leonida after dark', theme: 'gta', visual: 'JASON<br><i>&</i><br>LUCIA' },
+    valorant: { name: 'VALORANT', image: 'images/valorant-cinematic.jpg', alt: 'VALORANT agents in official game artwork', title: 'Read the room.<br>Win the round.', copy: 'Tactical rounds reward good comms, sharp timing and a squad that knows when to move. Browse the official cinematic and game page.', link: 'https://www.youtube.com/watch?v=F5qEtdVtsvo', label: 'Precision, in motion', theme: 'valorant', visual: 'ROUND<br><i>01</i><br>LOCKED' },
+    cs2: { name: 'Counter-Strike 2', image: 'images/codm-fallout.jpg', alt: 'First-person shooter game artwork', title: 'Clean callouts.<br>Closer rounds.', copy: 'A competitive shooter showcase built around teamwork and clutch moments. The pictured artwork is illustrative; check current venue game availability.', link: 'https://www.youtube.com/results?search_query=Counter-Strike+2+official+trailer', label: 'The final round', theme: 'cs2', visual: 'TEAM<br><i>VS</i><br>TEAM' },
+    fc: { name: 'EA SPORTS FC', image: 'images/fc27.jpg', alt: 'EA SPORTS FC official football gameplay artwork', title: 'One match.<br>All bragging rights.', copy: 'Bring the rivalry to the couch and settle the score head-to-head. Ask which edition and console setup are available on the day.', link: 'https://www.youtube.com/watch?v=0GE8YCIQF2M', label: 'Kick-off, together', theme: 'fc', visual: '90:00<br><i>+</i><br>ONE' },
+    watch: { name: 'Watch party', image: 'images/watch-crowd-2.webp', alt: 'ApeCity community gathered for a live esports event', title: 'The room<br>plays too.', copy: 'Big-screen fixtures turn spectators into a crowd. Follow ApeCity for public watch-party announcements and event timings.', link: 'gallery.html#watch-parties', label: 'One room, one final', theme: 'watch', visual: 'ONE<br><i>ROOM</i><br>LOUD' }
+  };
+  let activeWorld = 'gta', worldTimer;
+  const renderWorld = key => {
+    const item = worlds[key]; if (!item || !universe) return;
+    activeWorld = key; universe.dataset.universe = item.theme;
+    const img = $('.universe-image', universe); if (img) { img.src = item.image; img.alt = item.alt; }
+    const title = $('.universe-title', universe), copy = $('.universe-copy', universe), caption = $('.universe-caption h3', universe), link = $('.universe-watch', universe), cutout = $('.universe-cutout', universe);
+    if (title) title.innerHTML = item.title; if (copy) copy.textContent = item.copy; if (caption) caption.innerHTML = `${item.label.split(' ')[0]}<br><em>${item.label.split(' ').slice(1).join(' ')}</em>`; if (link) { link.href = item.link; link.textContent = key === 'watch' ? 'View event gallery ↗' : 'Watch official preview ↗'; } if (cutout) cutout.innerHTML = `<span>${item.visual}</span>`;
+    $$('.universe-choice', universe).forEach(button => { const selected = button.dataset.universeChoice === key; button.classList.toggle('active', selected); button.setAttribute('aria-pressed', String(selected)); });
+  };
+  document.addEventListener('click', event => { const button=event.target.closest('.universe-choice'); if(button){renderWorld(button.dataset.universeChoice);startWorldCycle();} });
+  const startWorldCycle = () => { clearInterval(worldTimer); worldTimer = setInterval(() => { if (!universe || !universe.matches(':hover') && document.visibilityState === 'visible') { const keys = Object.keys(worlds); renderWorld(keys[(keys.indexOf(activeWorld) + 1) % keys.length]); } }, 8000); };
+  if (universe) { renderWorld('gta'); startWorldCycle(); }
+
+  // Six real venue areas, grouped as play and gather rather than claiming a floor plan.
+  const zones = [
+    ['PC ARENA','The main<br>event.','High-performance PC stations for team queues, co-op and long-form play. Launch coverage reported 31 CyberPowerPC systems; ask the venue what is currently available.','images/pc-event.jpg','31*','84%'],
+    ['THE NEST','Your squad.<br>Your corner.','Private console pods offer a more contained setting for small-group sessions. Check which pods are available and how sessions are priced.','images/console-lounge.jpg','Private','62%'],
+    ['SIM RACING','Take the<br>inside line.','A dedicated racing setup gives the group a change of pace. Ask which simulator is currently running and what a turn costs.','images/f1-25.jpg','Rig','56%'],
+    ['PLAYSTATION','Pass the<br>controller.','Console play suits head-to-head sports, co-op campaigns and casual rounds between PC sessions. Confirm the current game selection.','images/console-lounge.jpg','9*','74%'],
+    ['WATCH PARTY','One room.<br>One final.','ApeCity hosts community viewing around major esports moments. Follow official channels for the next announced screening.','images/watch-crowd-1.webp','Events','71%'],
+    ['CHUG & CHOW','Reset.<br>Refuel.','The in-house café brings snacks, meals and drinks into the same visit. Menu items and current prices can change.','images/cafe-food.jpg','Café','68%']
   ];
-  if (musicButton && dock && playerMount) {
-    const list = document.createElement('div'); list.className = 'music-tracklist';
-    tracks.forEach((track, index) => {
-      const button = document.createElement('button'); button.type = 'button'; button.textContent = track.label; button.setAttribute('aria-pressed', String(index === 0));
-      button.addEventListener('click', () => {
-        tracks.forEach((_, i) => list.children[i]?.setAttribute('aria-pressed', String(i === index)));
-        player?.loadUri(track.uri); wantsMusic = true;
-        if (player && dock.classList.contains('open')) setTimeout(() => player.resume(), 450);
-      }); list.append(button);
-    }); dock.insertBefore(list, playerMount);
-    musicButton.setAttribute('aria-label', 'Open music player and track list; closing stops playback');
-    musicButton.addEventListener('click', () => {
-      const opening = !dock.classList.contains('open'); dock.classList.toggle('open', opening);
-      dock.setAttribute('aria-hidden', String(!opening)); musicButton.setAttribute('aria-pressed', String(opening));
-      musicButton.textContent = opening ? '♪ PLAYER OPEN · CLOSE TO STOP' : '♪ MUSIC / OFF';
-      wantsMusic = opening; if (player) opening ? player.resume() : player.pause();
-    });
-    window.onSpotifyIframeApiReady = api => api.createController(playerMount, { uri: tracks[0].uri, width: '100%', height: 152 }, controller => {
-      player = controller; if (wantsMusic && dock.classList.contains('open')) player.resume();
-    });
-    const spotifyApi = document.createElement('script'); spotifyApi.src = 'https://open.spotify.com/embed/iframe-api/v1'; spotifyApi.async = true; document.head.append(spotifyApi);
-  }
-
-  function bindPageFeatures() {
-    repairImages($('#main') || document);
-    const reveal = $$('.reveal', $('#main') || document);
-    if ('IntersectionObserver' in window && !reduceMotion) {
-      const io = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
-      }), { threshold: .1 }); reveal.forEach(el => io.observe(el));
-    } else reveal.forEach(el => el.classList.add('visible'));
-
-    $$('.zone-list button').forEach(button => button.addEventListener('click', () => {
-      const panel = $('.zone-detail'); if (!panel) return;
-      $$('.zone-list button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-      const d = button.dataset; const image = $('img', panel);
-      image.src = d.image; image.alt = d.alt || d.title; repairImages(panel);
-      $('[data-zone-title]', panel).textContent = d.title; $('[data-zone-copy]', panel).textContent = d.copy;
-      $('[data-zone-facts]', panel).innerHTML = (d.facts || '').split('|').map(f => `<li>${f}</li>`).join('');
-    }));
-
-    let galleryIndex = 0; const galleryItems = $$('[data-lightbox]'); const box = $('.lightbox');
-    const showGallery = index => {
-      if (!galleryItems.length || !box) return;
-      galleryIndex = (index + galleryItems.length) % galleryItems.length;
-      const img = $('img', galleryItems[galleryIndex]); const target = $('.lightbox img', box);
-      target.src = img.currentSrc || img.src; target.alt = img.alt; repairImages(box);
-      box.classList.add('open'); box.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
-    };
-    const closeGallery = () => { box?.classList.remove('open'); box?.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; };
-    galleryItems.forEach((item, i) => item.addEventListener('click', () => showGallery(i)));
-    $('.lightbox .close')?.addEventListener('click', closeGallery); $('.lightbox .prev')?.addEventListener('click', () => showGallery(galleryIndex - 1));
-    $('.lightbox .next')?.addEventListener('click', () => showGallery(galleryIndex + 1));
-    box?.addEventListener('click', event => { if (event.target === box) closeGallery(); });
-
-    $('[data-copy]')?.addEventListener('click', async event => {
-      const button = event.currentTarget;
-      try { await navigator.clipboard.writeText(button.dataset.copy); button.textContent = 'Copied'; const toast = $('.toast'); if (toast) { toast.textContent = 'Address copied'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800); } }
-      catch (_) { button.textContent = button.dataset.copy; }
-    });
-
-    if (matchMedia('(pointer:fine)').matches && !reduceMotion) $$('.tilt').forEach(card => {
-      card.addEventListener('pointermove', event => { const r = card.getBoundingClientRect(); const x = (event.clientX - r.left) / r.width - .5; const y = (event.clientY - r.top) / r.height - .5; card.style.transform = `perspective(900px) rotateX(${y * -3}deg) rotateY(${x * 4}deg) translateY(-2px)`; });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-    });
-    $('[data-video-toggle]')?.addEventListener('click', event => {
-      const button = event.currentTarget, frame = $('.hero-media iframe'); if (!frame) return;
-      const shouldPause = button.getAttribute('aria-pressed') === 'true';
-      frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: shouldPause ? 'pauseVideo' : 'playVideo', args: [] }), '*');
-      button.setAttribute('aria-pressed', String(!shouldPause)); button.textContent = shouldPause ? 'Play video' : 'Pause video';
-    });
-  }
-
-  const intro = $('.intro'), curtain = $('.curtain');
-  function updateActiveLink(path) {
-    const current = path.endsWith('/') ? 'index.html' : path.split('/').pop();
-    $$('.nav a').forEach(a => { const target = new URL(a.href, location.href).pathname.split('/').pop(); if (target === current) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  }
-  let navigating = false;
-  async function navigate(url, { push = true, scroll = true } = {}) {
-    if (navigating) return; navigating = true;
-    const destination = new URL(url, location.href);
-    if (destination.origin !== location.origin) { navigating = false; location.href = destination.href; return; }
-    if (curtain) { curtain.classList.remove('go'); void curtain.offsetWidth; curtain.classList.add('go'); }
-    try {
-      const response = await fetch(destination.href, { headers: { 'X-Requested-With': 'ApeCity-PJAX' } });
-      if (!response.ok) throw new Error('Page could not be loaded');
-      const html = await response.text(); const next = new DOMParser().parseFromString(html, 'text/html');
-      const nextMain = $('#main', next); const currentMain = $('#main');
-      if (!nextMain || !currentMain) throw new Error('Page body is missing');
-      await new Promise(resolve => setTimeout(resolve, reduceMotion ? 0 : 260));
-      currentMain.innerHTML = nextMain.innerHTML;
-      document.title = next.title;
-      const desc = $('meta[name="description"]', next); if (desc) $('meta[name="description"]')?.setAttribute('content', desc.content);
-      document.body.dataset.page = next.body.dataset.page || 'home';
-      if (push) history.pushState({}, '', `${destination.pathname}${destination.search}${destination.hash}`);
-      updateActiveLink(destination.pathname); toggleMenu(false); bindPageFeatures(); updateProgress();
-      if (scroll) {
-        if (destination.hash) setTimeout(() => $(decodeURIComponent(destination.hash))?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }), 50);
-        else scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-      }
-      setIntro(document.body.dataset.page, false);
-    } catch (_) {
-      navigating = false; location.href = destination.href; return;
-    }
-    setTimeout(() => { curtain?.classList.remove('go'); navigating = false; }, reduceMotion ? 0 : 620);
-  }
-  document.addEventListener('click', event => {
-    const anchor = event.target.closest('a[href]'); if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || anchor.target === '_blank') return;
-    const destination = new URL(anchor.href, location.href);
-    if (destination.origin !== location.origin || !destination.pathname.endsWith('.html')) return;
-    if (destination.pathname === location.pathname && destination.hash) return;
-    event.preventDefault(); navigate(destination.href);
-  });
-  addEventListener('popstate', () => navigate(location.href, { push: false }));
-  addEventListener('keydown', event => {
-    if (event.key === 'Escape') { $('.lightbox.open')?.classList.remove('open'); document.body.style.overflow = ''; toggleMenu(false); }
-    const box = $('.lightbox.open'); if (box && event.key === 'ArrowLeft') $('.lightbox .prev')?.click(); if (box && event.key === 'ArrowRight') $('.lightbox .next')?.click();
+  let zoneIndex = 0;
+  const showZone = index => {
+    zoneIndex = (index + zones.length) % zones.length; const [label,title,copy,image,spec,fill] = zones[zoneIndex];
+    const img = $('.floor-photo img'), n = $('.floor-number'), tag = $('.floor-tag'), h = $('.floor-title'), p = $('.floor-copy'), vals = $$('.spec-row b'), bars = $$('.spec-row u');
+    if (img) { img.classList.add('image-shift'); setTimeout(() => { img.src = image; img.alt = `${label} at ApeCity`; img.classList.remove('image-shift'); }, 140); }
+    if (n) n.textContent = String(zoneIndex + 1).padStart(2,'0'); if (tag) tag.textContent = `${String(zoneIndex + 1).padStart(2,'0')} / ${label}`; if (h) h.innerHTML = title; if (p) p.textContent = copy; if (vals[0]) vals[0].textContent = spec; if (vals[1]) vals[1].textContent = zoneIndex < 2 ? 'Ask' : zoneIndex === 4 ? 'Check' : '10—03'; if (bars[0]) bars[0].style.setProperty('--fill', fill); if (bars[1]) bars[1].style.setProperty('--fill', `${Math.max(35, parseInt(fill) - 10)}%`);
+    $$('.floor-dot').forEach((d,i) => d.classList.toggle('active', i === zoneIndex));
+  };
+  document.addEventListener('click', event => { const button=event.target.closest('.floor-dot'); if(button) showZone(Number(button.dataset.zone || $$('.floor-dot').indexOf(button))); });
+  document.addEventListener('click', event => { const button=event.target.closest('.floor-tab'); if(!button)return;
+    $$('.floor-tab').forEach(tab => { const on = tab === button; tab.classList.toggle('active', on); tab.setAttribute('aria-selected', String(on)); });
+    showZone(button.dataset.floor === 'play' ? 0 : 4);
   });
 
-  setIntro(document.body.dataset.page || 'home', true); bindPageFeatures(); updateProgress(); updateActiveLink(location.pathname);
+  // A small Spotify control never opens a video. Track selection collapses the list;
+  // the slim control stays visible for change/stop while playback persists across pages.
+  const tracks = [
+    { uri:'spotify:track:2NliF6CtlWolNA0Jzkw4ba', label:'Travis Scott — RHYNO' },
+    { uri:'spotify:track:4HCOHRCSQelz2GPX8iTamO', label:'Justice & Tame Impala — Flower in a Hurricane' },
+    { uri:'spotify:track:2dpRGNlaK0mmPhCDBdN3s4', label:'Don Toliver & Doja Cat — Lose My Mind' },
+    { uri:'spotify:track:57GsLpRtEtrzcPGPop20rS', label:'Drake — What Did I Miss?' }
+  ];
+  const musicButton = $('.music-control'), dock = $('.music-dock'), mini = $('.music-mini'), list = $('.music-tracklist'), mount = $('#spotify-player');
+  let player, pendingTrack, playing = false;
+  if (list) tracks.forEach((track,index) => { const b = document.createElement('button'); b.type='button'; b.innerHTML=`<span>0${index+1}</span>${track.label}<i>PLAY ↗</i>`; b.addEventListener('click', () => selectTrack(track)); list.append(b); });
+  const setMusicDrawer = open => { dock?.classList.toggle('open',open); dock?.setAttribute('aria-hidden',String(!open)); musicButton?.setAttribute('aria-expanded',String(open)); };
+  const stopMusic = () => { player?.pause(); playing=false; mini?.setAttribute('hidden',''); mini?.classList.remove('playing'); setMusicDrawer(false); if ($('.music-status')) $('.music-status').textContent='Music stopped.'; };
+  const selectTrack = track => { pendingTrack=track; playing=true; setMusicDrawer(false); mini?.removeAttribute('hidden'); mini?.classList.add('playing'); if ($('.now-playing')) $('.now-playing').textContent=track.label; if ($('.music-status')) $('.music-status').textContent=`Selected: ${track.label}`; if (player) { player.loadUri(track.uri); player.resume(); } else if (!window.onSpotifyIframeApiReady) { const api=document.createElement('script'); api.src='https://open.spotify.com/embed/iframe-api/v1'; api.async=true; document.head.append(api); } };
+  musicButton?.addEventListener('click', () => { if (playing) setMusicDrawer(false); else setMusicDrawer(!dock.classList.contains('open')); });
+  $('.music-close')?.addEventListener('click', stopMusic); $('.music-stop')?.addEventListener('click', stopMusic); $('.music-change')?.addEventListener('click', () => setMusicDrawer(true));
+  window.onSpotifyIframeApiReady = api => api.createController(mount, { uri: (pendingTrack || tracks[0]).uri, width: '1', height: '1' }, controller => { player=controller; if (pendingTrack && playing) { player.loadUri(pendingTrack.uri); player.resume(); } });
+
+  // Reveal movement only when the user has not asked for reduced motion.
+  const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('seen'); revealObserver.unobserve(entry.target); } }), { threshold:.12 }) : null;
+  const observeReveals = (root=document) => $$('.reveal,.section-head,.footage-card,.price-card,.visit-card',root).forEach(el => { if (!reduceMotion && !el.classList.contains('reveal-ready')) { el.classList.add('reveal-ready'); revealObserver?.observe(el); } });
+  observeReveals();
+  const progress = $('.progress');
+  const updateProgress = () => { if (progress) progress.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; };
+  addEventListener('scroll', updateProgress, { passive:true }); updateProgress();
+  $$('.tilt,.footage-card,.panel').forEach(card => { card.addEventListener('pointermove', event => { if (reduceMotion || matchMedia('(pointer: coarse)').matches) return; const r=card.getBoundingClientRect(), x=(event.clientX-r.left)/r.width-.5, y=(event.clientY-r.top)/r.height-.5; card.style.setProperty('--mx',`${(x+.5)*100}%`); card.style.setProperty('--my',`${(y+.5)*100}%`); if (card.matches('.tilt')) card.style.transform=`perspective(900px) rotateX(${-y*3}deg) rotateY(${x*3}deg) translateY(-3px)`; }); card.addEventListener('pointerleave', () => { card.style.removeProperty('transform'); }); });
+
+  // Quick launcher: Ctrl/Cmd+K searches the pages and sections already on this site.
+  const overlay=$('.command-overlay'), input=$('.command-box input'), results=$('.command-results');
+  const destinations=[['Home','index.html'],['Arena zones','zones.html'],['Games and trailers','games.html'],['Chug & Chow café','cafe.html'],['Gallery','gallery.html'],['Visit ApeCity','contact.html'],['GTA VI showcase','#universes'],['Price guide','#price-guide'],['Arena selector','#arena'],['Watch parties','gallery.html#watch-parties']];
+  const renderResults = query => { if (!results) return; results.replaceChildren(); destinations.filter(([name])=>name.toLowerCase().includes(query.toLowerCase())).forEach(([name,url],i)=>{ const b=document.createElement('button'); b.type='button'; b.innerHTML=`<span>0${i+1}</span>${name}<i>↗</i>`; b.addEventListener('click',()=>{ if(url.startsWith('#')) document.querySelector(url)?.scrollIntoView({behavior:reduceMotion?'instant':'smooth'}); else location.href=url; closeLauncher(); }); results.append(b); }); };
+  const closeLauncher=()=>{ overlay?.classList.remove('open'); overlay?.setAttribute('aria-hidden','true'); };
+  const openLauncher=()=>{ overlay?.classList.add('open'); overlay?.setAttribute('aria-hidden','false'); renderResults(''); input?.focus(); };
+  $('.launcher-open')?.addEventListener('click',openLauncher); $('.command-head button')?.addEventListener('click',closeLauncher); input?.addEventListener('input',()=>renderResults(input.value)); overlay?.addEventListener('click',e=>{if(e.target===overlay)closeLauncher();});
+  document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openLauncher();} if(e.key==='Escape'){closeLauncher();setMenu(false);}}); renderResults('');
+
+  // Small magnetic nudge on desktop, with no change to the button's hit area.
+  $$('.btn').forEach(button=>button.addEventListener('pointermove',e=>{if(reduceMotion||matchMedia('(pointer: coarse)').matches)return;const r=button.getBoundingClientRect();button.style.setProperty('--pull-x',`${(e.clientX-r.left-r.width/2)*.045}px`);button.style.setProperty('--pull-y',`${(e.clientY-r.top-r.height/2)*.045}px`);}));
+  $$('.btn').forEach(button=>button.addEventListener('pointerleave',()=>{button.style.removeProperty('--pull-x');button.style.removeProperty('--pull-y');}));
+
+  // Swap page content without unloading the Spotify controller, so chosen music
+  // continues while visitors move between the site's information pages.
+  const curtain=$('.curtain'); let pageBusy=false;
+  const navigatePage=async url=>{
+    if(pageBusy)return; pageBusy=true; curtain?.classList.add('go');
+    try{
+      const response=await fetch(url,{headers:{'X-Requested-With':'ApeCity'} }); if(!response.ok)throw new Error('Page unavailable');
+      const markup=await response.text(), parsed=new DOMParser().parseFromString(markup,'text/html');
+      const nextMain=$('#main',parsed), nextFooter=$('.footer',parsed), currentMain=$('#main'), currentFooter=$('.footer');
+      if(!nextMain||!currentMain)throw new Error('Missing page content');
+      currentMain.replaceWith(nextMain); if(nextFooter&&currentFooter)currentFooter.replaceWith(nextFooter);
+      document.title=parsed.title||document.title; document.body.dataset.page=parsed.body.dataset.page||'page';
+      const path=new URL(url,location.href).pathname.split('/').pop(); $$('.nav a').forEach(a=>{const selected=new URL(a.href,location.href).pathname.split('/').pop()===path; if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+      history.pushState({},'',url); scrollTo({top:0,behavior:reduceMotion?'instant':'smooth'}); setMenu(false);
+      if($('.universe-shell')){renderWorld('gta');startWorldCycle();}
+      $$('[data-youtube]').forEach(reel=>{const poster=$('img',reel);if(poster)reel.dataset.poster=poster.getAttribute('src');reelObserver?.observe(reel);});
+      observeReveals();
+      $$('.btn').forEach(button=>button.addEventListener('pointermove',e=>{if(reduceMotion||matchMedia('(pointer: coarse)').matches)return;const r=button.getBoundingClientRect();button.style.setProperty('--pull-x',`${(e.clientX-r.left-r.width/2)*.045}px`);button.style.setProperty('--pull-y',`${(e.clientY-r.top-r.height/2)*.045}px`);}));
+    }catch(error){location.href=url;return;}
+    setTimeout(()=>{curtain?.classList.remove('go');pageBusy=false;},reduceMotion?0:500);
+  };
+  document.addEventListener('click',event=>{const a=event.target.closest('a[href]');if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||a.target||a.hasAttribute('download'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!u.pathname.endsWith('.html')||u.pathname===location.pathname&&u.hash)return;event.preventDefault();navigatePage(u.href);});
+  addEventListener('popstate',()=>navigatePage(location.href));
 })();
